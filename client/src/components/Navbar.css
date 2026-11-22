@@ -1,259 +1,388 @@
-/* ============================================
-   LEARNLOOP — NAVBAR
-   Premium Minimalist · Monochromatic
-   ============================================ */
 
-/* ── OUTER STICKY WRAPPER ── */
+/* =========================================
+   LEARNLOOP NAVBAR
+   Minimalist Black & White Design
+========================================= */
+
 .navbar-wrapper {
   position: sticky;
   top: 0;
-  z-index: 200;
-  background: rgba(8, 8, 8, 0.80);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid #1e1e1e;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(8, 8, 8, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-/* ── INNER LAYOUT ── */
 .site-header {
-  height: 56px;
-  width: min(100% - 64px, 1440px);
+  width: min(1440px, 92%);
+  min-height: 76px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 32px;
 }
 
-/* ── LOGO ── */
+/* LOGO */
+
 .nav-logo {
-  flex: 1;
-  display: flex;
-  align-items: center;
+  flex-shrink: 0;
 }
 
 .brand-mark {
   color: #ffffff;
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -1.2px;
   text-decoration: none;
-  letter-spacing: -0.04em;
-  transition: opacity 0.2s ease;
 }
 
-.brand-mark:hover {
-  opacity: 0.65;
+.brand-period {
+  color: #ffffff;
 }
 
-/* ── CENTERED NAV LINKS ── */
+/* DESKTOP NAVIGATION */
+
 .main-nav {
-  flex: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 32px;
 }
 
-.main-nav a {
-  color: #666666;
-  font-size: 13.5px;
+.main-nav > a,
+.nav-dropdown-trigger {
+  position: relative;
+  padding: 10px 0;
+  border: none;
+  background: none;
+  color: #929292;
+  font: inherit;
+  font-size: 13px;
   font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-radius: 7px;
   text-decoration: none;
-  transition: color 0.2s ease, background 0.2s ease;
+  cursor: pointer;
+  transition: color 0.2s ease;
 }
 
-.main-nav a:hover,
-.main-nav a.active {
+.main-nav > a:hover,
+.nav-dropdown-trigger:hover,
+.main-nav > a.active {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.05);
 }
 
-/* ── DROPDOWN ── */
+.main-nav > a.active::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #ffffff;
+}
+
+/* DROPDOWN */
+
 .nav-dropdown {
   position: relative;
 }
 
 .nav-dropdown-trigger {
-  padding: 6px 12px;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  color: #666666;
-  cursor: pointer;
-  font-size: 13.5px;
-  font-weight: 500;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 5px;
-  transition: color 0.2s ease, background 0.2s ease;
+  gap: 7px;
 }
 
-.nav-dropdown-trigger:hover,
-.nav-dropdown-trigger[aria-expanded="true"] {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.05);
-}
-
-/* ── DROPDOWN MENU ── */
-.learn-menu {
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%);
-  min-width: 190px;
-  padding: 6px;
-  border: 1px solid #252525;
-  border-radius: 10px;
-  background: #0f0f0f;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-}
-
-.learn-menu a {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 9px 12px;
-  border-radius: 7px;
-  color: #888888;
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: color 0.15s ease, background 0.15s ease;
-}
-
-.learn-menu a:hover {
-  background: #1a1a1a;
-  color: #ffffff;
-}
-
-/* ── CHEVRON ── */
 .nav-chevron {
-  width: 5px;
-  height: 5px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg) translateY(-2px);
-  transition: transform 0.2s ease;
+  transition: transform 0.25s ease;
 }
 
 .nav-chevron-open {
-  transform: rotate(225deg) translate(-1px, -2px);
+  transform: rotate(180deg);
 }
 
-/* ── RIGHT ACTIONS ── */
-.nav-actions {
-  flex: 1;
+.learn-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -65px;
+  width: 300px;
+  padding: 8px;
+  background: #111111;
+  border: 1px solid #292929;
+  border-radius: 13px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  animation: dropdownEnter 0.2s ease both;
+}
+
+.learn-menu-item {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background 0.2s ease;
 }
 
-/* ── BUTTONS ── */
+.learn-menu-item:hover {
+  background: #202020;
+}
+
+.learn-menu-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #ffffff;
+  background: #202020;
+  border: 1px solid #303030;
+  border-radius: 9px;
+}
+
+.learn-menu-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.learn-menu-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.learn-menu-description {
+  color: #777777;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* RIGHT ACTIONS */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
 .nav-button {
-  height: 34px;
-  padding: 0 14px;
-  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
-  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-}
-
-.nav-button:hover {
-  transform: translateY(-1px);
-}
-
-.nav-button-muted {
-  border: 1px solid #2a2a2a;
-  background: transparent;
-  color: #bbbbbb;
-}
-
-.nav-button-muted:hover {
-  background: #141414;
-  border-color: #444444;
+  transition: all 0.2s ease;
 }
 
 .nav-profile-button {
-  border: 1px solid #2a2a2a;
-  background: transparent;
-  color: #bbbbbb;
+  color: #aaaaaa;
 }
 
 .nav-profile-button:hover {
-  background: #141414;
-  border-color: #444444;
+  color: #ffffff;
+}
+
+.nav-button-muted {
+  color: #ffffff;
+  border-color: #333333;
+  background: transparent;
+}
+
+.nav-button-muted:hover {
+  background: #191919;
+  border-color: #555555;
 }
 
 .nav-button-light {
-  background: #ffffff;
   color: #080808;
-  border: 1px solid #ffffff;
+  background: #ffffff;
 }
 
 .nav-button-light:hover {
-  background: #e0e0e0;
-  border-color: #e0e0e0;
+  background: #dddddd;
+  transform: translateY(-1px);
 }
 
-/* ── TABLET ── */
+/* MOBILE BUTTON */
+
+.mobile-menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  background: #111111;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* MOBILE NAV */
+
+.mobile-nav {
+  display: none;
+}
+
+/* ANIMATIONS */
+
+@keyframes dropdownEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
 @media (max-width: 900px) {
   .site-header {
-    width: min(100% - 40px, 760px);
-    height: 52px;
+    width: 92%;
   }
 
   .main-nav {
-    gap: 2px;
-  }
-
-  .main-nav a,
-  .nav-dropdown-trigger {
-    font-size: 13px;
-    padding: 5px 9px;
-  }
-
-  .brand-mark {
-    font-size: 15px;
-  }
-
-  .nav-button {
-    padding: 0 10px;
-    font-size: 12px;
-  }
-}
-
-/* ── MOBILE ── */
-@media (max-width: 640px) {
-  .site-header {
-    width: calc(100% - 36px);
-    height: 48px;
-  }
-
-  .main-nav {
-    display: none;
+    gap: 19px;
   }
 
   .nav-actions {
-    gap: 6px;
+    gap: 5px;
   }
 
   .nav-button {
-    height: 32px;
-    padding: 0 10px;
-    font-size: 12px;
-    border-radius: 7px;
+    padding: 0 11px;
+  }
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    min-height: 68px;
   }
 
-  .nav-button-muted {
+  .main-nav,
+  .site-header > .nav-actions {
     display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: grid;
+  }
+
+  .mobile-nav {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    border-top: 0 solid transparent;
+    transition:
+      max-height 0.35s ease,
+      opacity 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .mobile-nav-open {
+    max-height: 650px;
+    opacity: 1;
+    border-top: 1px solid #242424;
+  }
+
+  .mobile-nav nav {
+    width: 92%;
+    margin: 0 auto;
+    padding: 16px 0 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mobile-nav-link,
+  .mobile-learn-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 10px;
+    color: #999999;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .mobile-nav-link:hover,
+  .mobile-nav-link.active,
+  .mobile-learn-trigger:hover {
+    color: #ffffff;
+    background: #151515;
+  }
+
+  .mobile-learn-links {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 0 8px 18px;
+  }
+
+  .mobile-learn-links a {
+    padding: 11px;
+    color: #888888;
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .mobile-learn-links a:hover {
+    color: #ffffff;
+  }
+
+  .mobile-nav-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 14px;
+    padding-top: 16px;
+    border-top: 1px solid #292929;
+  }
+
+  .mobile-nav-actions a {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    border: 1px solid #303030;
+    border-radius: 7px;
+    font-size: 12px;
+    text-decoration: none;
+  }
+
+  .mobile-nav-actions .mobile-get-started {
+    grid-column: 1 / -1;
+    color: #080808;
+    background: #ffffff;
+    border-color: #ffffff;
+    font-weight: 700;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-wrapper *,
+  .navbar-wrapper *::before,
+  .navbar-wrapper *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
