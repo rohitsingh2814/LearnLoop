@@ -1,110 +1,120 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "./Navbar.css";
+
+const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Practice", href: "/practice" },
+  { label: "Dashboard", href: "/dashboard" },
+];
 
 const Navbar = () => {
   const [learnOpen, setLearnOpen] = useState(false);
   const learnMenuRef = useRef(null);
-  const closeMenuTimerRef = useRef(null);
+  const closeTimerRef = useRef(null);
+  const location = useLocation();
 
-  const cancelMenuClose = () => {
-    if (closeMenuTimerRef.current) {
-      window.clearTimeout(closeMenuTimerRef.current);
-      closeMenuTimerRef.current = null;
+  const cancelClose = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
     }
   };
 
-  const scheduleMenuClose = () => {
-    cancelMenuClose();
-    closeMenuTimerRef.current = window.setTimeout(() => {
-      setLearnOpen(false);
-      closeMenuTimerRef.current = null;
-    }, 120);
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimerRef.current = setTimeout(() => setLearnOpen(false), 150);
   };
 
   useEffect(() => {
-    const closeMenu = (event) => {
-      if (learnMenuRef.current && !learnMenuRef.current.contains(event.target)) {
+    const onOutside = (e) => {
+      if (learnMenuRef.current && !learnMenuRef.current.contains(e.target)) {
         setLearnOpen(false);
       }
     };
-
-    const closeOnEscape = (event) => {
-      if (event.key === "Escape") {
-        setLearnOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", closeMenu);
-    document.addEventListener("keydown", closeOnEscape);
-
+    const onEsc = (e) => { if (e.key === "Escape") setLearnOpen(false); };
+    document.addEventListener("mousedown", onOutside);
+    document.addEventListener("keydown", onEsc);
     return () => {
-      document.removeEventListener("mousedown", closeMenu);
-      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("mousedown", onOutside);
+      document.removeEventListener("keydown", onEsc);
     };
   }, []);
 
+  /* Close learn menu on route change */
+  useEffect(() => { setLearnOpen(false); }, [location.pathname]);
+
   return (
-    <header className="site-header">
+    <div className="navbar-wrapper">
+      <header className="site-header">
 
-      {/* LEFT: LOGO */}
-      <div className="nav-logo">
-        <a href="#home" className="brand-mark">
-          LearnLoop
-        </a>
-      </div>
-
-      {/* CENTER: NAV LINKS */}
-      <nav className="main-nav">
-        <a href="#home">Home</a>
-        <div
-          className="nav-dropdown"
-          ref={learnMenuRef}
-          onMouseEnter={cancelMenuClose}
-          onMouseLeave={scheduleMenuClose}
-        >
-          <button
-            type="button"
-            className="nav-dropdown-trigger"
-            aria-expanded={learnOpen}
-            aria-haspopup="menu"
-            onClick={() => setLearnOpen((open) => !open)}
-          >
-            Learn
-            <span className={`nav-chevron ${learnOpen ? "nav-chevron-open" : ""}`}></span>
-          </button>
-          {learnOpen && (
-            <div className="learn-menu" role="menu">
-              <a href="#learn" role="menuitem" onClick={() => setLearnOpen(false)}>
-                Learning paths
-              </a>
-              <a href="#practice" role="menuitem" onClick={() => setLearnOpen(false)}>
-                Practice questions
-              </a>
-              <a href="#interviews" role="menuitem" onClick={() => setLearnOpen(false)}>
-                Mock interviews
-              </a>
-            </div>
-          )}
+        {/* LEFT: LOGO */}
+        <div className="nav-logo">
+          <Link to="/" className="brand-mark">LearnLoop</Link>
         </div>
-        <a href="#contact">Contact</a>
-        <a href="#about">About</a>
-      </nav>
 
-      {/* RIGHT: ACTIONS */}
-      <div className="nav-actions">
-        <Link to="/profile" className="nav-button nav-profile-button">
-          Profile
-        </Link>
-        <a href="/auth" className="nav-button nav-button-muted">
-          Log In
-        </a>
-        <a href="/auth" className="nav-button nav-button-light">
-          Sign Up
-        </a>
-      </div>
+        {/* CENTER: NAV LINKS */}
+        <nav className="main-nav" aria-label="Main navigation">
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              to={link.href}
+              className={location.pathname === link.href ? "active" : ""}
+            >
+              {link.label}
+            </Link>
+          ))}
 
-    </header>
+          {/* Learn dropdown */}
+          <div
+            className="nav-dropdown"
+            ref={learnMenuRef}
+            onMouseEnter={cancelClose}
+            onMouseLeave={scheduleClose}
+          >
+            <button
+              type="button"
+              className="nav-dropdown-trigger"
+              aria-expanded={learnOpen}
+              aria-haspopup="menu"
+              onClick={() => setLearnOpen((o) => !o)}
+            >
+              Learn
+              <span className={`nav-chevron ${learnOpen ? "nav-chevron-open" : ""}`} />
+            </button>
+
+            {learnOpen && (
+              <div className="learn-menu" role="menu">
+                <Link to="/learn" role="menuitem" onClick={() => setLearnOpen(false)}>
+                  Learning Paths
+                </Link>
+                <Link to="/practice" role="menuitem" onClick={() => setLearnOpen(false)}>
+                  Practice Questions
+                </Link>
+                <Link to="/practice" role="menuitem" onClick={() => setLearnOpen(false)}>
+                  Mock Interviews
+                </Link>
+              </div>
+            )}
+          </div>
+        </nav>
+
+        {/* RIGHT: AUTH ACTIONS */}
+        <div className="nav-actions">
+          <Link to="/profile" className="nav-button nav-profile-button">
+            Profile
+          </Link>
+          <Link to="/auth" className="nav-button nav-button-muted">
+            Log In
+          </Link>
+          <Link to="/auth" className="nav-button nav-button-light">
+            Get Started
+          </Link>
+        </div>
+
+      </header>
+    </div>
   );
 };
 

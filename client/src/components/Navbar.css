@@ -1,20 +1,30 @@
-/* ─── HEADER BAR ─── */
+/* ============================================
+   LEARNLOOP — NAVBAR
+   Premium Minimalist · Monochromatic
+   ============================================ */
 
+/* ── OUTER STICKY WRAPPER ── */
+.navbar-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(8, 8, 8, 0.80);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #1e1e1e;
+}
+
+/* ── INNER LAYOUT ── */
 .site-header {
   height: 56px;
-  width: min(100% - 64px, 1538px);
+  width: min(100% - 64px, 1440px);
   margin: 0 auto;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  position: relative;
-  z-index: 5;
 }
 
-/* ─── LEFT: LOGO ─── */
-
+/* ── LOGO ── */
 .nav-logo {
   flex: 1;
   display: flex;
@@ -23,205 +33,206 @@
 
 .brand-mark {
   color: #ffffff;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   text-decoration: none;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   transition: opacity 0.2s ease;
 }
 
 .brand-mark:hover {
-  opacity: 0.8;
+  opacity: 0.65;
 }
 
-/* ─── CENTER: NAV LINKS ─── */
-
+/* ── CENTERED NAV LINKS ── */
 .main-nav {
+  flex: 2;
   display: flex;
   align-items: center;
-  gap: 32px;
+  justify-content: center;
+  gap: 6px;
 }
 
 .main-nav a {
-  color: #b0b0b0;
-  font-size: 14px;
+  color: #666666;
+  font-size: 13.5px;
   font-weight: 500;
-
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 7px;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
-.main-nav a:hover {
+.main-nav a:hover,
+.main-nav a.active {
   color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
 }
 
-/* LEARN MENU */
-
+/* ── DROPDOWN ── */
 .nav-dropdown {
   position: relative;
 }
 
 .nav-dropdown-trigger {
-  padding: 0;
+  padding: 6px 12px;
   border: 0;
+  border-radius: 7px;
   background: transparent;
-  color: #b0b0b0;
+  color: #666666;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  transition: color 0.2s ease;
+  gap: 5px;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
 .nav-dropdown-trigger:hover,
 .nav-dropdown-trigger[aria-expanded="true"] {
   color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
 }
 
+/* ── DROPDOWN MENU ── */
 .learn-menu {
   position: absolute;
-  top: calc(100% + 14px);
+  top: calc(100% + 10px);
   left: 50%;
-  min-width: 190px;
-  padding: 7px;
-  border: 1px solid #2c2c2c;
-  border-radius: 10px;
-  background: #111111;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
   transform: translateX(-50%);
+  min-width: 190px;
+  padding: 6px;
+  border: 1px solid #252525;
+  border-radius: 10px;
+  background: #0f0f0f;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 
 .learn-menu a {
+  display: block;
   width: 100%;
   box-sizing: border-box;
-  padding: 10px 12px;
+  padding: 9px 12px;
   border-radius: 7px;
-  color: #b0b0b0;
+  color: #888888;
   font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
+  transition: color 0.15s ease, background 0.15s ease;
 }
 
 .learn-menu a:hover {
-  background: #1d1d1d;
+  background: #1a1a1a;
   color: #ffffff;
+}
+
+/* ── CHEVRON ── */
+.nav-chevron {
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.2s ease;
 }
 
 .nav-chevron-open {
   transform: rotate(225deg) translate(-1px, -2px);
 }
 
-/* DROPDOWN CHEVRON */
-
-.nav-chevron {
-  width: 6px;
-  height: 6px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg) translateY(-2px);
-}
-
-/* ─── RIGHT: BUTTONS ─── */
-
+/* ── RIGHT ACTIONS ── */
 .nav-actions {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 8px;
 }
 
+/* ── BUTTONS ── */
 .nav-button {
-  height: 36px;
-  padding: 0 16px;
+  height: 34px;
+  padding: 0 14px;
   border-radius: 8px;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .nav-button:hover {
   transform: translateY(-1px);
 }
 
-/* DARK / MUTED BUTTON */
-
 .nav-button-muted {
-  border: 1px solid #333;
-  background: #0a0a0a;
-  color: #e0e0e0;
+  border: 1px solid #2a2a2a;
+  background: transparent;
+  color: #bbbbbb;
 }
 
 .nav-button-muted:hover {
-  background: #161616;
+  background: #141414;
+  border-color: #444444;
 }
 
 .nav-profile-button {
-  border: 1px solid #333;
+  border: 1px solid #2a2a2a;
   background: transparent;
-  color: #e0e0e0;
+  color: #bbbbbb;
 }
 
 .nav-profile-button:hover {
-  background: #161616;
+  background: #141414;
+  border-color: #444444;
 }
 
-/* LIGHT BUTTON */
-
 .nav-button-light {
-  background: #f0f0f0;
-  color: #111;
-  border: 1px solid #f0f0f0;
+  background: #ffffff;
+  color: #080808;
+  border: 1px solid #ffffff;
 }
 
 .nav-button-light:hover {
-  background: #fff;
+  background: #e0e0e0;
+  border-color: #e0e0e0;
 }
 
-/* ─── TABLET ─── */
-
+/* ── TABLET ── */
 @media (max-width: 900px) {
   .site-header {
-    width: min(100% - 40px, 700px);
+    width: min(100% - 40px, 760px);
     height: 52px;
   }
 
   .main-nav {
-    gap: 17px;
+    gap: 2px;
   }
 
-  .main-nav a {
+  .main-nav a,
+  .nav-dropdown-trigger {
     font-size: 13px;
+    padding: 5px 9px;
   }
 
   .brand-mark {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .nav-button {
-    padding: 0 11px;
+    padding: 0 10px;
     font-size: 12px;
   }
-
 }
 
-/* ─── MOBILE ─── */
-
-@media (max-width: 620px) {
+/* ── MOBILE ── */
+@media (max-width: 640px) {
   .site-header {
     width: calc(100% - 36px);
     height: 48px;
@@ -232,11 +243,11 @@
   }
 
   .nav-actions {
-    gap: 7px;
+    gap: 6px;
   }
 
   .nav-button {
-    height: 34px;
+    height: 32px;
     padding: 0 10px;
     font-size: 12px;
     border-radius: 7px;

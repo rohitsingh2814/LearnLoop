@@ -1,0 +1,249 @@
+/* ============================================
+   LEARNLOOP — ABOUT PAGE
+   Premium Minimalist · Monochromatic
+   ============================================ */
+
+.about-page {
+  min-height: 100vh;
+  background: #080808;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+}
+
+.about-container {
+  width: min(100% - 64px, 1100px);
+  margin: 0 auto;
+}
+
+/* ── HERO ── */
+.about-hero {
+  padding: 100px 0 90px;
+  border-bottom: 1px solid #161616;
+}
+
+.about-eyebrow {
+  display: inline-block;
+  color: #444444;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  margin-bottom: 20px;
+}
+
+.about-hero h1 {
+  font-size: clamp(38px, 5vw, 72px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 1.04;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.about-h1-muted {
+  color: #444444;
+}
+
+.about-lead {
+  color: #666666;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 580px;
+  margin: 0;
+}
+
+/* ── SECTIONS ── */
+.about-section {
+  padding: 90px 0;
+  border-bottom: 1px solid #161616;
+}
+
+.about-section--alt {
+  background: #060606;
+}
+
+.about-section h2 {
+  color: #ffffff;
+  font-size: clamp(24px, 2.8vw, 40px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  margin: 10px 0 48px;
+}
+
+/* ── FEATURES GRID ── */
+.about-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: #1a1a1a;
+  border: 1px solid #1a1a1a;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.about-feature-card {
+  background: #0a0a0a;
+  padding: 32px 28px;
+  transition: background 0.2s ease;
+}
+
+.about-feature-card:hover {
+  background: #0f0f0f;
+}
+
+.about-feature-number {
+  display: block;
+  color: #2e2e2e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+
+.about-feature-title {
+  color: #dddddd;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-bottom: 10px;
+}
+
+.about-feature-desc {
+  color: #555555;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ── STEPS ── */
+.about-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid #1a1a1a;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.about-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 28px 32px;
+  background: #060606;
+  border-bottom: 1px solid #141414;
+  transition: background 0.2s ease;
+}
+
+.about-step:last-child {
+  border-bottom: none;
+}
+
+.about-step:hover {
+  background: #0c0c0c;
+}
+
+.about-step-num {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #111111;
+  border: 1px solid #252525;
+  color: #444444;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-step-title {
+  color: #dddddd;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-bottom: 6px;
+}
+
+.about-step-desc {
+  color: #555555;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ── MISSION ── */
+.about-mission {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.about-mission h2 {
+  margin-bottom: 0;
+}
+
+.about-mission-text {
+  color: #666666;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+  padding-top: 32px;
+}
+
+/* ── CTA ── */
+.about-cta {
+  padding: 100px 0;
+  text-align: center;
+}
+
+.about-cta-inner h2 {
+  color: #ffffff;
+  font-size: clamp(28px, 3.5vw, 52px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  margin-bottom: 32px;
+}
+
+.about-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  background: #ffffff;
+  color: #080808;
+  border: 1px solid #ffffff;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.about-cta-btn:hover {
+  background: #dddddd;
+  transform: translateY(-2px);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .about-features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-mission {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .about-mission-text {
+    padding-top: 0;
+  }
+
+  .about-container {
+    width: calc(100% - 40px);
+  }
+}
