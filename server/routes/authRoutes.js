@@ -190,4 +190,50 @@ router.get("/me", authMiddleware, async (req, res) => {
 });
 
 
+
+// PROFILE-FETCHING API
+
+router.get("/me", authMiddleware, async (req, res) => {
+  try {
+    const user = await User.findById(req.userId).select("-__v");
+
+    if (!user || !user.isActive) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found or account disabled"
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      user: {
+        id: user._id,
+        googleId: user.googleId,
+        name: user.name,
+        email: user.email,
+        profilePicture: user.profilePicture,
+        role: user.role,
+        isVerified: user.isVerified,
+        username: user.username,
+        headline: user.headline,
+        location: user.location,
+        bio: user.bio,
+        goal: user.goal,
+        skills: user.skills,
+        createdAt: user.createdAt
+      }
+    });
+
+  } catch (error) {
+    console.error("Fetch Profile Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to fetch profile"
+    });
+  }
+});
+
+
+
 export default router;
