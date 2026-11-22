@@ -5,6 +5,8 @@ import jwt from "jsonwebtoken";
 
 import User from "../models/User.js";
 
+import authMiddleware from "../middleware/authMiddleware.js";
+
 const router = express.Router();
 
 // Google login and registration
@@ -141,5 +143,51 @@ router.post("/logout", (req, res) => {
         message: "Logged out successfully"
     });
 });
+
+
+
+// profile data fetching from mongodb or google auth
+
+
+router.get("/me", authMiddleware, async (req, res) => {
+  try {
+    const user = await User.findById(req.userId).select("-__v");
+
+    if (!user || user.isActive === false) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found or account disabled"
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        profilePicture: user.profilePicture,
+        username: user.username,
+        headline: user.headline,
+        location: user.location,
+        bio: user.bio,
+        goal: user.goal,
+        skills: user.skills,
+        role: user.role,
+        isVerified: user.isVerified,
+        createdAt: user.createdAt
+      }
+    });
+
+  } catch (error) {
+    console.error("Fetch Profile Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to fetch profile"
+    });
+  }
+});
+
 
 export default router;

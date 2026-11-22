@@ -84,9 +84,9 @@ export default function Profile() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white">
-      <header className="sticky top-0 z-50 border-b border-white/[0.09] bg-[#080808]/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-[76px] max-w-[1180px] items-center justify-between px-5 md:px-8">
+    <div className="min-h-screen bg-darj text-white">
+      <header className="sticky top-0 z-50 border-b border-white/9 bg-dark/95 backdrop-blur-xl">
+        <div className="mx-auto flex h-19 max-w-295 items-center justify-between px-5 md:px-8">
           <Link to="/" className="flex items-center gap-3 text-sm text-[#9DA3AD] transition hover:text-white">
             <ArrowLeft size={18} />
             Back to dashboard
@@ -103,7 +103,7 @@ export default function Profile() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1180px] space-y-6 px-5 py-8 md:px-8 md:py-10">
+      <main className="mx-auto max-w-295 space-y-6 px-5 py-8 md:px-8 md:py-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="mb-2 text-xs font-semibold uppercase tracking-[2px] text-[#A7A7A7]">Account</p>
@@ -123,7 +123,7 @@ export default function Profile() {
             <button
               type="button"
               onClick={editing ? saveProfile : () => setEditing(true)}
-              className="flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#080808] transition hover:bg-[#D8D8D8]"
+              className="flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-dark transition hover:bg-[#D8D8D8]"
             >
               {editing ? <Save size={17} /> : <Pencil size={17} />}
               {editing ? "Save changes" : "Edit profile"}
@@ -132,16 +132,16 @@ export default function Profile() {
         </div>
 
         {saved && (
-          <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-sm text-white">
+          <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/6 px-4 py-3 text-sm text-white">
             <Check size={17} /> Your profile has been updated.
           </div>
         )}
 
-        <section className="overflow-hidden rounded-3xl border border-white/[0.1] bg-[#151515]">
-          <div className="h-32 bg-gradient-to-r from-[#303030] via-[#171717] to-[#252525] md:h-40" />
+        <section className="overflow-hidden rounded-3xl border border-white/10 bg-[#151515]">
+          <div className="h-32 bg-linear-to-r from-[#303030] via-[#171717] to-[#252525] md:h-40" />
           <div className="px-5 pb-6 md:px-8 md:pb-8">
             <div className="-mt-12 flex flex-wrap items-end justify-between gap-5 md:-mt-16">
-              <div className="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-3xl border-8 border-[#151515] bg-white text-4xl font-bold text-[#080808] shadow-xl md:h-32 md:w-32">
+              <div className="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-3xl border-8 border-[#151515] bg-white text-4xl font-bold text-dark shadow-xl md:h-32 md:w-32">
                 {avatarUrl ? (
                   <img src={avatarUrl} alt={`${form.name}'s profile`} className="h-full w-full object-cover" />
                 ) : (
@@ -158,7 +158,7 @@ export default function Profile() {
                   <Camera size={16} />
                 </button>
               </div>
-              <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 text-xs font-semibold text-white">
+              <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/6 px-3 py-2 text-xs font-semibold text-white">
                 <ShieldCheck size={15} /> Profile 80% complete
               </div>
             </div>
@@ -176,7 +176,7 @@ export default function Profile() {
 
         <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-white/[0.09] bg-[#151515] p-4 md:p-5">
+            <div key={stat.label} className="rounded-2xl border border-white/9 bg-[#151515] p-4 md:p-5">
               <stat.icon size={19} className="mb-5 text-white" />
               <p className="text-xl font-bold md:text-2xl">{stat.value}</p>
               <p className="mt-1 text-xs text-[#9DA3AD]">{stat.label}</p>
@@ -185,7 +185,7 @@ export default function Profile() {
         </section>
 
         <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
-          <section className="rounded-2xl border border-white/[0.09] bg-[#151515] p-5 md:p-7">
+          <section className="rounded-2xl border border-white/9 bg-[#151515] p-5 md:p-7">
             <div className="mb-6 flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-bold">Personal information</h2>
@@ -203,11 +203,11 @@ export default function Profile() {
               <label className="mb-2 block text-xs font-semibold text-[#9DA3AD]">About you</label>
               {editing ? (
                 <textarea value={form.bio} onChange={(event) => updateField("bio", event.target.value)} className="min-h-24 w-full resize-y rounded-xl border border-white/10 bg-[#202020] px-4 py-3 text-sm leading-6 outline-none transition focus:border-white/50" />
-              ) : <p className="rounded-xl border border-white/[0.06] bg-[#202020] px-4 py-3 text-sm leading-6 text-[#A4A4A4]">{form.bio}</p>}
+              ) : <p className="rounded-xl border border-white/6 bg-[#202020] px-4 py-3 text-sm leading-6 text-[#A4A4A4]">{form.bio}</p>}
             </div>
           </section>
 
-          <section className="rounded-2xl border border-white/[0.09] bg-[#151515] p-5 md:p-7">
+          <section className="rounded-2xl border border-white/9 bg-[#151515] p-5 md:p-7">
             <h2 className="text-lg font-bold">Learning preferences</h2>
             <p className="mt-1 text-xs text-[#9DA3AD]">Personalize your learning journey.</p>
             <label className="mt-6 block text-xs font-semibold text-[#9DA3AD]">Current goal</label>
@@ -223,7 +223,7 @@ export default function Profile() {
             <label className="mt-6 block text-xs font-semibold text-[#9DA3AD]">Skills I’m learning</label>
             <div className="mt-3 flex flex-wrap gap-2">
               {skillOptions.map((skill) => (
-                <button type="button" key={skill} onClick={() => editing && toggleSkill(skill)} className={`rounded-lg border px-3 py-2 text-xs font-medium transition ${skills.includes(skill) ? "border-white/30 bg-white/[0.12] text-white" : "border-white/10 text-[#9DA3AD]"} ${editing ? "hover:border-white/50" : "cursor-default"}`}>
+                <button type="button" key={skill} onClick={() => editing && toggleSkill(skill)} className={`rounded-lg border px-3 py-2 text-xs font-medium transition ${skills.includes(skill) ? "border-white/30 bg-white/12 text-white" : "border-white/10 text-[#9DA3AD]"} ${editing ? "hover:border-white/50" : "cursor-default"}`}>
                   {skills.includes(skill) && <Check size={13} className="mr-1 inline" />}{skill}
                 </button>
               ))}
@@ -237,8 +237,8 @@ export default function Profile() {
           </section>
         </div>
 
-        <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 md:p-6">
-          <div className="flex items-center gap-3"><div className="rounded-xl bg-white/[0.1] p-3 text-white"><Code2 size={21} /></div><div><p className="text-sm font-semibold">Keep your profile fresh</p><p className="mt-1 text-xs text-[#9DA3AD]">A complete profile helps you find the right learning opportunities.</p></div></div>
+        <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/4 p-5 md:p-6">
+          <div className="flex items-center gap-3"><div className="rounded-xl bg-white/10 p-3 text-white"><Code2 size={21} /></div><div><p className="text-sm font-semibold">Keep your profile fresh</p><p className="mt-1 text-xs text-[#9DA3AD]">A complete profile helps you find the right learning opportunities.</p></div></div>
           <button type="button" onClick={() => setEditing(true)} className="text-sm font-semibold text-white hover:underline">Add more details</button>
         </section>
       </main>
