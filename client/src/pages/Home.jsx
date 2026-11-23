@@ -158,6 +158,7 @@ const Home = () => {
       <footer className="site-footer">
         <div className="section-inner footer-inner">
           <span className="brand-mark-sm">LearnLoop</span>
+          <span className="footer-about">About</span>
           <p className="footer-copy">
             © {new Date().getFullYear()} LearnLoop. All rights reserved.
           </p>

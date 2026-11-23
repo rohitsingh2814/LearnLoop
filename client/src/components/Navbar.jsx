@@ -15,7 +15,7 @@ import "./Navbar.css";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
+  { label: "About", href:"/about"},
   { label: "Practice", href: "/practice" },
   { label: "Dashboard", href: "/dashboard" },
 ];
