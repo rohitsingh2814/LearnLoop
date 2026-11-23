@@ -1,4 +1,5 @@
-import CrystalizedBall from "../components/CrystalizedBall";
+import { useRef } from "react";
+import Crosshair from "../components/Crosshair";
 import Navbar from "../components/Navbar";
 import "./Home.css";
 
@@ -31,8 +32,28 @@ const features = [
 ];
 
 const Home = () => {
+  const containerRef = useRef(null);
+
   return (
-    <div className="home-page" id="home">
+    <div className="home-page" id="home" ref={containerRef}>
+
+      {/* ── React Bits Crosshair ── */}
+      <Crosshair
+        containerRef={containerRef}
+        color="#ffffff"
+        targetEffect="lock"
+        thickness={1}
+        opacity={0.5}
+        smoothing={0.5}
+        showCoordinates={true}
+        lineStyle="solid"
+        blendMode="normal"
+        gap={0}
+        fade={0}
+        clickPulse={true}
+        hideCursor={false}
+      />
+
       <Navbar />
 
       {/* ══════════ HERO ══════════ */}
@@ -59,7 +80,7 @@ const Home = () => {
         </div>
 
         {/* Center — particle sphere */}
-        <div className="hero-visual">
+        {/* <div className="hero-visual">
           <CrystalizedBall
             preset="frost"
             size={0.90}
@@ -83,7 +104,7 @@ const Home = () => {
             intro
             paused={false}
           />
-        </div>
+        </div> */}
 
         {/* Right — value props */}
         <div className="hero-description">
@@ -111,15 +132,15 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="steps-grid">
-            {steps.map((s) => (
-              <div key={s.n} className="step-card">
-                <span className="step-number">{s.n}</span>
-                <h3 className="step-title">{s.title}</h3>
-                <p className="step-desc">{s.desc}</p>
-              </div>
-            ))}
-          </div>
+         <div className="steps-grid">
+  {steps.map((s) => (
+    <div key={s.n} className="step-card">
+      <span className="step-number">{s.n}</span>
+      <h3 className="step-title">{s.title}</h3>
+      <p className="step-desc">{s.desc}</p>
+    </div>
+  ))}
+</div>
         </div>
       </section>
 
@@ -164,7 +185,9 @@ const Home = () => {
       <footer className="site-footer">
         <div className="section-inner footer-inner">
           <span className="brand-mark-sm">LearnLoop</span>
-          <p className="footer-copy">© {new Date().getFullYear()} LearnLoop. All rights reserved.</p>
+          <p className="footer-copy">
+            © {new Date().getFullYear()} LearnLoop. All rights reserved.
+          </p>
         </div>
       </footer>
 
