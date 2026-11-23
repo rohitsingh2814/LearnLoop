@@ -79,33 +79,6 @@ const Home = () => {
           </div>
         </div>
 
-        {/* Center — particle sphere */}
-        {/* <div className="hero-visual">
-          <CrystalizedBall
-            preset="frost"
-            size={0.90}
-            crackle={0.3}
-            fill={0.6}
-            interactive
-            hoverStrength={0.65}
-            strands={3}
-            flares={0.3}
-            glow={0.6}
-            sparks={0.2}
-            particleCount={16000}
-            motion="fall"
-            particleShape="round"
-            depth={0.8}
-            sway={0.4}
-            twinkle={0.4}
-            haze={0.5}
-            dustSpeed={0.7}
-            speed={1}
-            intro
-            paused={false}
-          />
-        </div> */}
-
         {/* Right — value props */}
         <div className="hero-description">
           {valueProps.map((v) => (
