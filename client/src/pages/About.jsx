@@ -1,4 +1,12 @@
 import "./About.css";
+import Navbar from "../components/Navbar";
+import Crosshair from "../components/Crosshair";
+
+
+
+
+
+
 
 const features = [
   {
@@ -32,7 +40,13 @@ const steps = [
 
 export default function About() {
   return (
+    
     <main className="about-page">
+
+    {/* Navbar  */}
+
+    <Navbar/>
+    <Crosshair/>
 
       {/* ── HERO ── */}
       <section className="about-hero">

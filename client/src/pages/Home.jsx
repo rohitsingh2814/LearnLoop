@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import Crosshair from "../components/Crosshair";
 import Navbar from "../components/Navbar";
+
 import "./Home.css";
 
 /* ── Value props shown on the right of the hero ── */
@@ -37,6 +38,10 @@ const Home = () => {
   return (
     <div className="home-page" id="home" ref={containerRef}>
 
+    <Navbar />
+
+
+
       {/* ── React Bits Crosshair ── */}
       <Crosshair
         containerRef={containerRef}
@@ -54,7 +59,7 @@ const Home = () => {
         hideCursor={false}
       />
 
-      <Navbar />
+      
 
       {/* ══════════ HERO ══════════ */}
       <section className="hero-section">

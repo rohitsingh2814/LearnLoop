@@ -24,6 +24,7 @@ import {
   UserRound,
 } from "lucide-react";
 import "./Profile.css";
+import Crosshair from "../components/Crosshair";
 
 const stats = [
   { label: "Courses completed", value: "0", icon: BookOpen },
@@ -304,7 +305,11 @@ export default function Profile() {
   }
 
   return (
+
+
     <div className="profile-page">
+
+      <Crosshair/>
       {/* Top sticky header */}
       <header className="profile-header">
         <div className="profile-header-inner">
@@ -440,7 +445,7 @@ export default function Profile() {
                   onChange={handleAvatarChange}
                   style={{ display: "none" }}
                 />
-              </div>
+              </div>  
 
               <div className="profile-completion-badge">
                 <ShieldCheck size={14} />

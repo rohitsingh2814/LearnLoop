@@ -1,6 +1,6 @@
 
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import {  Link, NavLink, useLocation } from "react-router-dom";
 import {
   Menu,
   X,
@@ -18,6 +18,7 @@ const NAV_LINKS = [
   { label: "About", href:"/about"},
   { label: "Practice", href: "/practice" },
   { label: "Dashboard", href: "/dashboard" },
+  {label: "Contact", href:"/contact"},
 ];
 
 const LEARN_LINKS = [
