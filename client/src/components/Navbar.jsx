@@ -41,10 +41,11 @@ const LEARN_LINKS = [
     icon: BookOpen,
   },
   {
-    label: "Coding Compiler",
-    description: "Practice coding challenges",
-    href: "/practice",
-    icon: Code2,
+  label: "Coding Compiler",
+  description: "Write, compile and execute code",
+  href: "/compiler",
+  icon: Code2,
+  newTab: true,
   },
 ];
 
@@ -193,6 +194,8 @@ const Navbar = () => {
                       role="menuitem"
                       className="learn-menu-item"
                       onClick={closeMenus}
+                      target={item.newTab ? "_blank" : undefined}
+                      rel={item.newTab ? "noopener noreferrer" : undefined}
                     >
                       <span className="learn-menu-icon">
                         <Icon size={18} />
@@ -292,6 +295,8 @@ const Navbar = () => {
                     key={item.label}
                     to={item.href}
                     onClick={closeMenus}
+                    target={item.newTab ? "_blank" : undefined}
+                    rel={item.newTab ? "noopener noreferrer" : undefined}
                   >
                     {item.label}
                   </Link>
