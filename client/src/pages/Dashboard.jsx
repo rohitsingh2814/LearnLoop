@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Crosshair from "../components/Crosshair";
-import "./Dashboard.css";
 
 const modules = [
   {
@@ -102,7 +101,7 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="dashboard-state">
+      <div className="min-h-screen grid place-items-center bg-[#080808] text-[#777777]">
         <p>Loading your dashboard...</p>
       </div>
     );
@@ -111,25 +110,37 @@ export default function Dashboard() {
   const firstName = user?.name?.trim().split(/\s+/)[0] || "Learner";
 
   return (
-    <div className="dashboard-page">
+    <div className="min-h-screen bg-[#080808] text-white font-sans">
       <Navbar />
       <Crosshair />
 
-      <main className="dashboard-main">
-        <header className="dashboard-heading">
+      <main className="w-[min(100%-64px,1200px)] max-[768px]:w-[calc(100%-40px)] mx-auto pt-14 pb-20 max-[768px]:pt-10 max-[768px]:pb-16">
+        <header className="flex items-end justify-between gap-6 mb-[38px] max-[768px]:items-start max-[768px]:flex-col">
           <div>
-            <span className="dashboard-eyebrow">STUDENT DASHBOARD</span>
-            <h1>Welcome back, {firstName}</h1>
-            <p>Choose a module to continue your placement preparation.</p>
+            <span className="block mb-[10px] text-[#555555] text-[10px] font-bold tracking-[0.18em]">
+              STUDENT DASHBOARD
+            </span>
+            <h1 className="m-0 text-white text-[clamp(32px,4vw,48px)] leading-[1.08] tracking-[-0.055em]">
+              Welcome back, {firstName}
+            </h1>
+            <p className="mt-[10px] text-[#777777] text-[14px]">
+              Choose a module to continue your placement preparation.
+            </p>
           </div>
 
-          <Link to="/profile" className="dashboard-profile-link">
+          <Link
+            to="/profile"
+            className="min-h-[42px] inline-flex items-center gap-2 shrink-0 px-4 border border-[#303030] rounded-[9px] bg-transparent text-[#cccccc] text-[12px] font-semibold transition-all duration-200 ease-in-out hover:border-[#555555] hover:bg-[#141414] hover:text-white hover:-translate-y-px"
+          >
             <BriefcaseBusiness size={16} />
             View profile
           </Link>
         </header>
 
-        <section className="dashboard-grid" aria-label="LearnLoop modules">
+        <section
+          className="grid grid-cols-2 max-[768px]:grid-cols-1 gap-[14px]"
+          aria-label="LearnLoop modules"
+        >
           {modules.map((module) => {
             const Icon = module.icon;
 
@@ -137,18 +148,23 @@ export default function Dashboard() {
               <Link
                 key={module.title}
                 to={module.href}
-                className="dashboard-module-card"
+                className="group min-h-[146px] max-[480px]:min-h-[132px] grid grid-cols-[44px_minmax(0,1fr)_auto] max-[480px]:grid-cols-[40px_minmax(0,1fr)] items-start gap-4 p-6 max-[480px]:p-[18px] border border-[#292929] rounded-[14px] bg-[#111111] text-white no-underline transition-all duration-200 ease-in-out min-[769px]:last:col-span-full hover:border-[#454545] hover:bg-[#181818] hover:-translate-y-[3px] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[3px]"
               >
-                <span className="dashboard-module-icon">
+                <span className="w-11 h-11 max-[480px]:w-10 max-[480px]:h-10 grid place-items-center border border-[#303030] rounded-[10px] bg-[#1a1a1a] text-white">
                   <Icon size={20} />
                 </span>
-                <span className="dashboard-module-copy">
-                  <span className="dashboard-module-title">{module.title}</span>
-                  <span className="dashboard-module-description">
+                <span className="flex flex-col gap-2 min-w-0">
+                  <span className="text-white text-[17px] font-semibold tracking-[-0.02em]">
+                    {module.title}
+                  </span>
+                  <span className="text-[#888888] text-[13px] leading-[1.65]">
                     {module.description}
                   </span>
                 </span>
-                <span className="dashboard-module-arrow" aria-hidden="true">
+                <span
+                  className="text-[#555555] text-[18px] transition-all duration-200 ease-in-out group-hover:text-white group-hover:translate-x-[3px] max-[480px]:hidden"
+                  aria-hidden="true"
+                >
                   →
                 </span>
               </Link>

@@ -23,8 +23,12 @@ import {
   Trophy,
   UserRound,
 } from "lucide-react";
-import "./Profile.css";
 import Crosshair from "../components/Crosshair";
+
+const labelClass = "block text-[11.5px] font-semibold text-[#777777] mb-[7px]";
+const iconBtnClass =
+  "relative inline-flex items-center justify-center w-9 h-9 rounded-[9px] bg-transparent border border-[#222222] text-[#888888] cursor-pointer transition-all duration-200 ease-in-out hover:bg-[#141414] hover:border-[#383838] hover:text-white";
+const panelClass = "bg-[#101010] border border-[#202020] rounded-[16px] p-[26px]";
 
 const stats = [
   { label: "Courses completed", value: "0", icon: BookOpen },
@@ -287,17 +291,20 @@ export default function Profile() {
 
   if (loading) {
     return (
-      <div className="profile-state-page">
-        <p>Loading your profile...</p>
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#080808] text-[#888888] text-[14px] p-6 text-center">
+        <p className="text-[#888888]">Loading your profile...</p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="profile-state-page">
-        <p>{error}</p>
-        <Link to="/" className="profile-return-link">
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#080808] text-[#888888] text-[14px] p-6 text-center">
+        <p className="text-[#888888]">{error}</p>
+        <Link
+          to="/"
+          className="text-white underline underline-offset-4 text-[13px]"
+        >
           Return to dashboard
         </Link>
       </div>
@@ -305,32 +312,32 @@ export default function Profile() {
   }
 
   return (
-
-
-    <div className="profile-page">
-
-      <Crosshair/>
+    <div className="min-h-screen bg-[#080808] text-white font-sans">
+      <Crosshair />
       {/* Top sticky header */}
-      <header className="profile-header">
-        <div className="profile-header-inner">
-          <Link to="/" className="profile-back-link">
+      <header className="sticky top-0 z-50 bg-[rgba(8,8,8,0.85)] backdrop-blur-[12px] border-b border-[#1e1e1e]">
+        <div className="max-w-[1200px] h-[60px] mx-auto px-6 max-[640px]:px-4 flex items-center justify-between">
+          <Link
+            to="/"
+            className="flex items-center gap-2 text-[#777777] text-[13.5px] font-medium no-underline transition-colors duration-200 ease-in-out hover:text-white"
+          >
             <ArrowLeft size={16} />
             Back to dashboard
           </Link>
 
-          <div className="profile-header-actions">
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              className="profile-icon-btn"
+              className={iconBtnClass}
               aria-label="Notifications"
             >
               <Bell size={16} />
-              <span className="profile-badge-dot" />
+              <span className="absolute top-2 right-2 w-[6px] h-[6px] rounded-full bg-white" />
             </button>
 
             <button
               type="button"
-              className="profile-icon-btn"
+              className={iconBtnClass}
               aria-label="Settings"
             >
               <Settings size={16} />
@@ -340,24 +347,28 @@ export default function Profile() {
       </header>
 
       {/* Main content body */}
-      <main className="profile-main">
+      <main className="max-w-[1200px] mx-auto pt-10 px-6 pb-20 max-[640px]:pt-6 max-[640px]:px-4 max-[640px]:pb-16 flex flex-col gap-6">
         {/* Page title row */}
-        <div className="profile-title-row">
+        <div className="flex items-end justify-between gap-5 flex-wrap">
           <div>
-            <span className="profile-eyebrow">ACCOUNT</span>
-            <h1>My profile</h1>
-            <p className="profile-subtitle">
+            <span className="block text-[10px] font-bold tracking-[0.18em] uppercase text-[#555555] mb-[6px]">
+              ACCOUNT
+            </span>
+            <h1 className="text-[clamp(28px,3.2vw,38px)] font-semibold tracking-[-0.04em] leading-[1.1] text-white m-0">
+              My profile
+            </h1>
+            <p className="text-[13.5px] text-[#777777] mt-[6px]">
               Manage your personal credentials, competencies, and learning goals.
             </p>
           </div>
 
-          <div className="profile-action-buttons">
+          <div className="flex items-center gap-[10px]">
             {editing && (
               <button
                 type="button"
                 disabled={saving}
                 onClick={cancelEditing}
-                className="profile-btn-cancel"
+                className="h-[38px] px-4 rounded-[9px] bg-transparent border border-[#292929] text-[#888888] text-[13px] font-medium cursor-pointer transition-all duration-200 ease-in-out hover:bg-[#141414] hover:border-[#444444] hover:text-white"
               >
                 Cancel
               </button>
@@ -375,7 +386,7 @@ export default function Profile() {
                   setSaveError("");
                 }
               }}
-              className="profile-btn-primary"
+              className="h-[38px] px-[18px] rounded-[9px] bg-white border border-white text-[#080808] text-[13px] font-semibold inline-flex items-center gap-2 cursor-pointer transition-all duration-200 ease-in-out hover:bg-[#e2e2e2] hover:border-[#e2e2e2] hover:-translate-y-px disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
             >
               {editing ? <Save size={15} /> : <Pencil size={15} />}
               {editing ? (saving ? "Saving..." : "Save changes") : "Edit profile"}
@@ -385,7 +396,7 @@ export default function Profile() {
 
         {/* Success message */}
         {saved && (
-          <div className="profile-alert-success">
+          <div className="flex items-center gap-[10px] py-3 px-[18px] bg-[#111111] border border-[#333333] rounded-[10px] text-white text-[13px]">
             <Check size={16} />
             Your profile has been updated successfully.
           </div>
@@ -393,28 +404,31 @@ export default function Profile() {
 
         {/* Error message */}
         {saveError && (
-          <div role="alert" className="profile-alert-error">
+          <div
+            role="alert"
+            className="flex items-center gap-[10px] py-3 px-[18px] bg-[#151010] border border-[#3a2222] rounded-[10px] text-[#e58787] text-[13px]"
+          >
             {saveError}
           </div>
         )}
 
         {/* Hero Identity Card */}
-        <section className="profile-card">
-          <div className="profile-cover-banner" />
+        <section className="bg-[#101010] border border-[#222222] rounded-[16px] overflow-hidden">
+          <div className="h-[140px] max-[640px]:h-[100px] bg-linear-135 from-[#1b1b1b] to-[#0d0d0d] border-b border-[#1a1a1a]" />
 
-          <div className="profile-card-content">
-            <div className="profile-avatar-row">
-              <div className="profile-avatar-wrap">
+          <div className="px-7 pb-7 max-[640px]:px-4 max-[640px]:pb-5">
+            <div className="-mt-[46px] flex items-end justify-between gap-4 flex-wrap">
+              <div className="relative w-[100px] h-[100px] max-[640px]:w-20 max-[640px]:h-20 max-[640px]:-mt-9 rounded-[20px] max-[640px]:rounded-[16px] bg-[#181818] border-4 border-[#101010] flex items-center justify-center overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.6)]">
                 {avatarUrl ? (
                   <img
                     src={avatarUrl}
                     alt={`${form.name}'s profile`}
                     referrerPolicy="no-referrer"
                     onError={() => setAvatarUrl("")}
-                    className="profile-avatar-img"
+                    className="w-full h-full object-cover"
                   />
                 ) : (
-                  <span className="profile-avatar-fallback">
+                  <span className="text-white text-[32px] max-[640px]:text-[26px] font-bold tracking-[-0.03em]">
                     {form.name
                       ? form.name
                           .split(" ")
@@ -431,7 +445,7 @@ export default function Profile() {
                   <button
                     type="button"
                     onClick={() => avatarInputRef.current?.click()}
-                    className="profile-camera-btn"
+                    className="absolute bottom-1 right-1 w-7 h-7 rounded-[8px] bg-[#252525] border border-[#3d3d3d] text-white flex items-center justify-center cursor-pointer transition-colors duration-200 ease-in-out hover:bg-[#333333]"
                     aria-label="Change profile photo"
                   >
                     <Camera size={14} />
@@ -443,41 +457,47 @@ export default function Profile() {
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
                   onChange={handleAvatarChange}
-                  style={{ display: "none" }}
+                  className="hidden"
                 />
-              </div>  
+              </div>
 
-              <div className="profile-completion-badge">
+              <div className="inline-flex items-center gap-[6px] py-[6px] px-[14px] rounded-full bg-[#181818] border border-[#292929] text-[#bbbbbb] text-[11.5px] font-medium">
                 <ShieldCheck size={14} />
                 Profile 80% complete
               </div>
             </div>
 
-            <div className="profile-meta-block">
-              <h2 className="profile-name">{form.name || "LearnLoop Student"}</h2>
+            <div className="mt-[18px]">
+              <h2 className="text-[22px] font-semibold tracking-[-0.03em] text-white m-0">
+                {form.name || "LearnLoop Student"}
+              </h2>
 
               {isVerified && (
-                <span className="profile-verified-badge">
+                <span className="inline-flex items-center gap-[5px] mt-[6px] text-[11.5px] text-[#cccccc] bg-[#171717] py-[3px] px-2 rounded-[6px] border border-[#2a2a2a]">
                   <ShieldCheck size={13} />
                   Verified
                 </span>
               )}
 
-              <p className="profile-username">@{form.username || "username"}</p>
+              <p className="text-[13.5px] text-[#666666] mt-1">
+                @{form.username || "username"}
+              </p>
 
               {form.headline && (
-                <p className="profile-headline">{form.headline}</p>
+                <p className="max-w-[640px] text-[13.5px] leading-[1.6] text-[#999999] mt-3">
+                  {form.headline}
+                </p>
               )}
 
-              <div className="profile-tags-row">
+              <div className="mt-4 flex flex-wrap gap-4 text-[12.5px] text-[#666666]">
                 {form.location && (
-                  <span className="profile-tag-item">
+                  <span className="inline-flex items-center gap-[6px]">
                     <MapPin size={13} />
                     {form.location}
                   </span>
                 )}
 
-                <span className="profile-tag-item">
+                <span className="inline-flex items-center gap-[6px]">
                   <GraduationCap size={13} />
                   Member since{" "}
                   {userCreatedAt
@@ -493,29 +513,38 @@ export default function Profile() {
         </section>
 
         {/* Key Metrics / Stats */}
-        <section className="profile-stats-grid">
+        <section className="grid grid-cols-4 max-[960px]:grid-cols-2 gap-[14px]">
           {stats.map((stat) => (
-            <div key={stat.label} className="profile-stat-box">
-              <stat.icon size={18} className="profile-stat-icon" />
-              <p className="profile-stat-val">{stat.value}</p>
-              <p className="profile-stat-lbl">{stat.label}</p>
+            <div
+              key={stat.label}
+              className="bg-[#101010] border border-[#202020] rounded-[14px] p-5 transition-colors duration-200 ease-in-out hover:border-[#303030]"
+            >
+              <stat.icon size={18} className="text-[#666666] mb-4" />
+              <p className="text-[22px] font-bold text-white tracking-[-0.03em] m-0">
+                {stat.value}
+              </p>
+              <p className="text-[12px] text-[#666666] mt-1">{stat.label}</p>
             </div>
           ))}
         </section>
 
         {/* 2-Column Content: Personal Info & Preferences */}
-        <div className="profile-columns-layout">
+        <div className="grid grid-cols-[1.35fr_0.95fr] max-[960px]:grid-cols-1 gap-5 items-start">
           {/* Left: Personal Information */}
-          <section ref={profileInfoRef} className="profile-panel">
-            <div className="profile-panel-header">
+          <section ref={profileInfoRef} className={panelClass}>
+            <div className="flex items-center justify-between mb-6">
               <div>
-                <h2 className="profile-panel-title">Personal information</h2>
-                <p className="profile-panel-sub">Keep your profile details up-to-date.</p>
+                <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-white m-0">
+                  Personal information
+                </h2>
+                <p className="text-[12px] text-[#666666] mt-[3px]">
+                  Keep your profile details up-to-date.
+                </p>
               </div>
-              <UserRound size={18} style={{ color: "#666666" }} />
+              <UserRound size={18} className="text-[#666666]" />
             </div>
 
-            <div className="profile-fields-grid">
+            <div className="grid grid-cols-2 max-[640px]:grid-cols-1 gap-4">
               <Field
                 label="Full name"
                 value={form.name}
@@ -546,7 +575,7 @@ export default function Profile() {
                 icon={MapPin}
               />
 
-              <div style={{ gridColumn: "1 / -1" }}>
+              <div className="col-span-full">
                 <Field
                   label="Professional headline"
                   value={form.headline}
@@ -556,8 +585,8 @@ export default function Profile() {
               </div>
             </div>
 
-            <div className="profile-bio-wrap">
-              <label className="profile-field-label">About you</label>
+            <div className="mt-[18px]">
+              <label className={labelClass}>About you</label>
               {editing ? (
                 <>
                   <textarea
@@ -565,12 +594,14 @@ export default function Profile() {
                     maxLength={500}
                     placeholder="Tell us about your background, projects, or ambitions..."
                     onChange={(e) => updateField("bio", e.target.value)}
-                    className="profile-textarea"
+                    className="w-full min-h-[100px] bg-[#141414] border border-[#262626] rounded-[9px] py-3 px-[14px] text-[13px] leading-[1.6] text-white resize-y outline-none transition-colors duration-200 ease-in-out focus:border-[#555555] focus:bg-[#171717]"
                   />
-                  <p className="profile-char-count">{form.bio.length}/500 characters</p>
+                  <p className="text-[11px] text-[#444444] text-right mt-[5px]">
+                    {form.bio.length}/500 characters
+                  </p>
                 </>
               ) : (
-                <p className="profile-bio-static">
+                <p className="min-h-[56px] py-3 px-[14px] bg-[#121212] border border-[#1f1f1f] rounded-[9px] text-[13px] leading-[1.6] text-[#777777] m-0">
                   {form.bio || "No summary provided yet."}
                 </p>
               )}
@@ -578,35 +609,42 @@ export default function Profile() {
           </section>
 
           {/* Right: Learning Preferences */}
-          <section className="profile-panel">
-            <div className="profile-panel-header">
+          <section className={panelClass}>
+            <div className="flex items-center justify-between mb-6">
               <div>
-                <h2 className="profile-panel-title">Learning preferences</h2>
-                <p className="profile-panel-sub">Customise your placement curriculum.</p>
+                <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-white m-0">
+                  Learning preferences
+                </h2>
+                <p className="text-[12px] text-[#666666] mt-[3px]">
+                  Customise your placement curriculum.
+                </p>
               </div>
             </div>
 
-            <div className="profile-field-group">
-              <label className="profile-field-label">Current primary goal</label>
-              <div className="profile-select-wrap">
+            <div className="flex flex-col">
+              <label className={labelClass}>Current primary goal</label>
+              <div className="relative flex items-center mt-2">
                 <select
                   value={form.goal}
                   onChange={(e) => updateField("goal", e.target.value)}
                   disabled={!editing}
-                  className="profile-select"
+                  className="w-full h-10 bg-[#141414] border border-[#262626] rounded-[9px] pl-[14px] pr-9 text-[13px] text-white appearance-none outline-none cursor-pointer transition-all duration-200 ease-in-out focus:border-[#555555] disabled:text-[#888888] disabled:bg-[#121212] disabled:border-[#1f1f1f] disabled:cursor-default disabled:opacity-100"
                 >
                   <option>Become a full-stack developer</option>
                   <option>Get my first developer job</option>
                   <option>Build better side projects</option>
                   <option>Prepare for technical interviews</option>
                 </select>
-                <ChevronDown size={15} className="profile-select-chevron" />
+                <ChevronDown
+                  size={15}
+                  className="absolute right-3 text-[#666666] pointer-events-none"
+                />
               </div>
             </div>
 
-            <div className="profile-field-group" style={{ marginTop: "24px" }}>
-              <label className="profile-field-label">Competencies & Skills</label>
-              <div className="profile-skills-cloud">
+            <div className="flex flex-col mt-6">
+              <label className={labelClass}>Competencies & Skills</label>
+              <div className="flex flex-wrap gap-2 mt-[10px]">
                 {skillOptions.map((skill) => {
                   const isSelected = skills.includes(skill);
                   return (
@@ -615,8 +653,16 @@ export default function Profile() {
                       key={skill}
                       disabled={!editing}
                       onClick={() => toggleSkill(skill)}
-                      className={`profile-skill-chip ${isSelected ? "selected" : ""} ${
-                        editing ? "interactive" : ""
+                      className={`inline-flex items-center gap-[6px] py-[6px] px-3 rounded-[8px] text-[12px] border transition-all duration-200 ease-in-out ${
+                        isSelected
+                          ? "bg-white text-[#080808] border-white font-semibold"
+                          : "bg-[#141414] text-[#777777] border-[#242424] font-medium"
+                      } ${
+                        editing
+                          ? isSelected
+                            ? "cursor-pointer"
+                            : "cursor-pointer hover:border-[#444444] hover:text-white"
+                          : "cursor-default disabled:opacity-100"
                       }`}
                     >
                       {isSelected && <Check size={12} />}
@@ -628,16 +674,16 @@ export default function Profile() {
             </div>
 
             {/* Social / External links */}
-            <div className="profile-socials-block">
-              <p className="profile-field-label">Connected Profiles</p>
-              <div className="profile-socials-row">
+            <div className="mt-[26px] pt-5 border-t border-[#1a1a1a]">
+              <p className={labelClass}>Connected Profiles</p>
+              <div className="flex gap-[10px] mt-[10px]">
                 {[Code2, Link2, Globe2].map((Icon, idx) => (
                   <button
                     type="button"
                     key={idx}
                     disabled
                     title="External linking coming soon"
-                    className="profile-social-btn"
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-[9px] bg-[#141414] border border-[#222222] text-[#555555] cursor-not-allowed opacity-60"
                   >
                     <Icon size={16} />
                   </button>
@@ -648,14 +694,16 @@ export default function Profile() {
         </div>
 
         {/* Bottom Callout banner */}
-        <section className="profile-bottom-card">
-          <div className="profile-bottom-content">
-            <div className="profile-bottom-icon">
+        <section className="flex items-center justify-between gap-5 flex-wrap bg-[#101010] border border-[#222222] rounded-[16px] py-[22px] px-7">
+          <div className="flex items-center gap-[14px]">
+            <div className="w-10 h-10 rounded-[10px] bg-[#181818] border border-[#262626] flex items-center justify-center text-white">
               <Code2 size={20} />
             </div>
             <div>
-              <p className="profile-bottom-title">Keep your profile updated</p>
-              <p className="profile-bottom-desc">
+              <p className="text-[13.5px] font-semibold text-white m-0">
+                Keep your profile updated
+              </p>
+              <p className="text-[12px] text-[#666666] mt-[2px]">
                 An accurate skill profile directly improves diagnostic assessments and AI role matching.
               </p>
             </div>
@@ -673,7 +721,7 @@ export default function Profile() {
                   block: "center",
                 });
               }}
-              className="profile-bottom-action"
+              className="bg-transparent border-none text-white text-[13px] font-semibold cursor-pointer p-0 underline underline-offset-4 transition-colors duration-200 ease-in-out hover:text-[#cccccc]"
             >
               Update details
             </button>
@@ -688,13 +736,18 @@ function Field({ label, value, editing, onChange, icon: Icon }) {
   const fieldId = label.toLowerCase().replace(/\s+/g, "-");
 
   return (
-    <div className="profile-field-group">
-      <label htmlFor={fieldId} className="profile-field-label">
+    <div className="flex flex-col">
+      <label htmlFor={fieldId} className={labelClass}>
         {label}
       </label>
 
-      <div className="profile-input-wrap">
-        {Icon && <Icon size={14} className="profile-input-icon" />}
+      <div className="relative flex items-center">
+        {Icon && (
+          <Icon
+            size={14}
+            className="absolute left-3 text-[#555555] pointer-events-none"
+          />
+        )}
 
         <input
           id={fieldId}
@@ -703,8 +756,12 @@ function Field({ label, value, editing, onChange, icon: Icon }) {
           value={value}
           readOnly={!editing}
           onChange={(e) => onChange(e.target.value)}
-          className={`profile-input ${Icon ? "with-icon" : ""} ${
-            !editing ? "readonly" : ""
+          className={`w-full h-10 border rounded-[9px] px-[14px] text-[13px] outline-none transition-all duration-200 ease-in-out ${
+            Icon ? "pl-9" : ""
+          } ${
+            editing
+              ? "bg-[#141414] border-[#262626] text-white focus:border-[#555555] focus:bg-[#171717]"
+              : "text-[#888888] bg-[#121212] border-[#1f1f1f] cursor-default"
           }`}
         />
       </div>

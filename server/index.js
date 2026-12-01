@@ -1,5 +1,7 @@
 
-import "dotenv/config";
+import dotenv from "dotenv";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 // dns import
 import dns from "node:dns";
@@ -11,6 +13,9 @@ import cookieParser from "cookie-parser";
 
 import connectDB from "./config/database.js";
 import authRoutes from "./routes/authRoutes.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.join(__dirname, ".env") });
 
 // Use Cloudflare DNS for MongoDB Atlas SRV resolution
 dns.setServers(["1.1.1.1"]);
