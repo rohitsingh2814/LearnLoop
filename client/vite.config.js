@@ -8,8 +8,31 @@ export default defineConfig({
     tailwindcss(),
   ],
 
+  resolve: {
+    dedupe: ['react', 'react-dom'],
+  },
+
+  optimizeDeps: {
+    include: [
+      'react',
+      'react-dom',
+      'react-dom/client',
+      'react-router-dom',
+      'motion/react',
+      '@react-oauth/google',
+      'lucide-react',
+      'react-icons/io',
+      'axios',
+    ],
+  },
+
   server: {
     host: '0.0.0.0',
+    port: 5173,
+    strictPort: true,
+    hmr: {
+      clientPort: 5173,
+    },
     watch: {
       usePolling: true,
     },

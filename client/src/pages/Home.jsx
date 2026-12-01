@@ -2,8 +2,6 @@ import { useRef } from "react";
 import Crosshair from "../components/Crosshair";
 import Navbar from "../components/Navbar";
 
-import "./Home.css";
-
 /* ── Value props shown on the right of the hero ── */
 const valueProps = [
   { label: "Skill Assessment", desc: "Understand your current competency level." },
@@ -32,15 +30,25 @@ const features = [
   { title: "Job-role Matching", desc: "See readiness scores for target roles." },
 ];
 
+const sectionInnerClass = "w-[min(100%-64px,1200px)] max-[640px]:w-[calc(100%-40px)] mx-auto";
+const eyebrowClass = "inline-block text-[#444444] text-[10px] font-bold tracking-[0.18em] mb-[18px]";
+const heroBtnBaseClass =
+  "min-h-[42px] px-5 inline-flex items-center justify-center rounded-[9px] text-[13px] font-semibold no-underline transition-all duration-200 ease-in-out hover:-translate-y-0.5";
+const primaryBtnClass =
+  "bg-white text-[#080808] border border-white hover:bg-[#dddddd] hover:border-[#dddddd]";
+const secondaryBtnClass =
+  "bg-transparent text-[#cccccc] border border-[#333333] hover:bg-[#141414] hover:border-[#555555]";
+
 const Home = () => {
   const containerRef = useRef(null);
 
   return (
-    <div className="home-page" id="home" ref={containerRef}>
-
-    <Navbar />
-
-
+    <div
+      className="min-h-screen w-full bg-[#080808] text-white font-sans overflow-x-clip relative"
+      id="home"
+      ref={containerRef}
+    >
+      <Navbar />
 
       {/* ── React Bits Crosshair ── */}
       <Crosshair
@@ -59,85 +67,114 @@ const Home = () => {
         hideCursor={false}
       />
 
-      
-
       {/* ══════════ HERO ══════════ */}
-      <section className="hero-section">
-
+      <section className="w-[min(100%-64px,1440px)] max-[640px]:w-[calc(100%-40px)] min-h-[calc(100vh-56px)] max-[1024px]:min-h-0 mx-auto grid grid-cols-3 max-[1024px]:grid-cols-2 max-[640px]:flex max-[640px]:flex-col items-center max-[640px]:items-stretch gap-0 max-[1024px]:gap-y-12 max-[640px]:gap-9 pb-16 max-[1024px]:pt-[72px] max-[1024px]:pb-24 max-[640px]:pt-12 max-[640px]:pb-[72px]">
         {/* Left */}
-        <div className="hero-content">
-          <span className="hero-tagline">AI-POWERED CAREER PLATFORM</span>
+        <div className="z-[2] pr-6 max-[1024px]:pr-0 max-[1024px]:col-start-1 max-[1024px]:row-start-1">
+          <span className="inline-block text-[#555555] text-[10px] font-semibold tracking-[0.18em] mb-6">
+            AI-POWERED CAREER PLATFORM
+          </span>
 
-          <h1>
+          <h1 className="text-white text-[clamp(40px,3.5vw,64px)] max-[640px]:text-[clamp(38px,10vw,56px)] leading-[1.04] tracking-[-0.065em] font-medium mb-5">
             Understand your skills.<br />
-            <span className="hero-h1-muted">Define your future.</span>
+            <span className="text-[#555555]">Define your future.</span>
           </h1>
 
-          <p className="hero-subtitle">
+          <p className="max-w-[380px] text-[#777777] text-[15px] leading-[1.75] mb-9">
             Discover your strengths, identify skill gaps, and build the
             competencies needed to achieve your career goals.
           </p>
 
-          <div className="hero-buttons">
-            <a href="/auth" className="hero-btn primary-btn">Start Learning</a>
-            <a href="#features" className="hero-btn secondary-btn">Explore Platform</a>
+          <div className="flex items-center gap-3">
+            <a href="/auth" className={`${heroBtnBaseClass} ${primaryBtnClass}`}>
+              Start Learning
+            </a>
+            <a href="#features" className={`${heroBtnBaseClass} ${secondaryBtnClass}`}>
+              Explore Platform
+            </a>
           </div>
         </div>
 
         {/* Right — value props */}
-        <div className="hero-description">
+        <div className="z-[2] pl-6 flex flex-col gap-6 max-[1024px]:col-span-full max-[1024px]:row-start-2 max-[1024px]:flex-row max-[1024px]:flex-wrap max-[1024px]:pl-0 max-[640px]:flex-col max-[640px]:gap-5">
           {valueProps.map((v) => (
-            <div key={v.label} className="value-prop">
-              <span className="value-dot" />
+            <div
+              key={v.label}
+              className="flex items-start gap-[14px] max-[1024px]:flex-1 max-[1024px]:min-w-[200px]"
+            >
+              <span className="w-[6px] h-[6px] shrink-0 rounded-full bg-white mt-[7px] shadow-[0_0_8px_rgba(255,255,255,0.25)]" />
               <div>
-                <p className="value-label">{v.label}</p>
-                <p className="value-desc">{v.desc}</p>
+                <p className="text-[#dddddd] text-[14px] font-semibold tracking-[-0.02em] mb-[3px]">
+                  {v.label}
+                </p>
+                <p className="text-[#666666] text-[12px] leading-[1.6] m-0">
+                  {v.desc}
+                </p>
               </div>
             </div>
           ))}
         </div>
-
       </section>
 
       {/* ══════════ HOW IT WORKS ══════════ */}
-      <section className="home-section" id="how-it-works">
-        <div className="section-inner">
-          <div className="section-header-block">
-            <span className="section-eyebrow">HOW IT WORKS</span>
-            <h2>Four steps to career readiness</h2>
-            <p className="section-lead">
+      <section className="border-t border-[#1a1a1a] py-[100px]" id="how-it-works">
+        <div className={sectionInnerClass}>
+          <div className="mb-14">
+            <span className={eyebrowClass}>HOW IT WORKS</span>
+            <h2 className="text-white text-[clamp(28px,3vw,46px)] font-medium tracking-[-0.055em] leading-[1.1] mb-[14px]">
+              Four steps to career readiness
+            </h2>
+            <p className="text-[#666666] text-[15px] leading-[1.75] max-w-[520px] m-0">
               A simple, structured journey from assessment to placement-ready.
             </p>
           </div>
 
-         <div className="steps-grid">
-  {steps.map((s) => (
-    <div key={s.n} className="step-card">
-      <span className="step-number">{s.n}</span>
-      <h3 className="step-title">{s.title}</h3>
-      <p className="step-desc">{s.desc}</p>
-    </div>
-  ))}
-</div>
+          <div className="grid grid-cols-4 max-[1024px]:grid-cols-2 max-[640px]:grid-cols-1 gap-px bg-[#1a1a1a] border border-[#1a1a1a] rounded-[14px] overflow-hidden">
+            {steps.map((s) => (
+              <div
+                key={s.n}
+                className="bg-[#0d0d0d] px-7 py-8 transition-colors duration-200 ease-in-out hover:bg-[#111111]"
+              >
+                <span className="block text-[#333333] text-[11px] font-bold tracking-[0.1em] mb-5">
+                  {s.n}
+                </span>
+                <h3 className="text-white text-[16px] font-semibold tracking-[-0.03em] mb-[10px]">
+                  {s.title}
+                </h3>
+                <p className="text-[#666666] text-[13px] leading-[1.65] m-0">
+                  {s.desc}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ══════════ FEATURES ══════════ */}
-      <section className="home-section home-section--alt" id="features">
-        <div className="section-inner">
-          <div className="section-header-block">
-            <span className="section-eyebrow">PLATFORM FEATURES</span>
-            <h2>Everything you need to succeed</h2>
-            <p className="section-lead">
+      <section className="border-t border-[#1a1a1a] py-[100px] bg-[#0a0a0a]" id="features">
+        <div className={sectionInnerClass}>
+          <div className="mb-14">
+            <span className={eyebrowClass}>PLATFORM FEATURES</span>
+            <h2 className="text-white text-[clamp(28px,3vw,46px)] font-medium tracking-[-0.055em] leading-[1.1] mb-[14px]">
+              Everything you need to succeed
+            </h2>
+            <p className="text-[#666666] text-[15px] leading-[1.75] max-w-[520px] m-0">
               A comprehensive toolkit for learners serious about their placement journey.
             </p>
           </div>
 
-          <div className="features-grid">
+          <div className="grid grid-cols-4 max-[1024px]:grid-cols-2 max-[640px]:grid-cols-1 gap-px bg-[#1a1a1a] border border-[#1a1a1a] rounded-[14px] overflow-hidden">
             {features.map((f) => (
-              <div key={f.title} className="feature-card">
-                <h3 className="feature-title">{f.title}</h3>
-                <p className="feature-desc">{f.desc}</p>
+              <div
+                key={f.title}
+                className="bg-[#0a0a0a] px-6 py-7 transition-colors duration-200 ease-in-out hover:bg-[#0f0f0f]"
+              >
+                <h3 className="text-[#dddddd] text-[14px] font-semibold tracking-[-0.02em] mb-2">
+                  {f.title}
+                </h3>
+                <p className="text-[#555555] text-[12px] leading-[1.65] m-0">
+                  {f.desc}
+                </p>
               </div>
             ))}
           </div>
@@ -145,32 +182,40 @@ const Home = () => {
       </section>
 
       {/* ══════════ CTA ══════════ */}
-      <section className="cta-section">
-        <div className="section-inner cta-inner">
-          <span className="section-eyebrow">GET STARTED</span>
-          <h2>Ready to accelerate your career?</h2>
-          <p className="section-lead">
+      <section className="border-t border-[#1a1a1a] py-[120px]">
+        <div className={`${sectionInnerClass} text-center`}>
+          <span className="block text-[#444444] text-[10px] font-bold tracking-[0.18em] mb-5">
+            GET STARTED
+          </span>
+          <h2 className="text-white text-[clamp(28px,3.5vw,52px)] font-medium tracking-[-0.055em] mb-4">
+            Ready to accelerate your career?
+          </h2>
+          <p className="text-[#666666] leading-[1.75] max-w-[480px] mx-auto mb-9 text-[15px]">
             Join thousands of learners who use LearnLoop to close skill gaps and
             land their first developer role.
           </p>
-          <a href="/auth" className="hero-btn primary-btn cta-btn">
+          <a
+            href="/auth"
+            className={`${heroBtnBaseClass} ${primaryBtnClass} min-h-[46px] px-7 text-[14px]`}
+          >
             Start for Free
           </a>
         </div>
       </section>
 
       {/* ══════════ FOOTER ══════════ */}
-      <footer className="site-footer">
-        <div className="section-inner footer-inner">
-          <span className="brand-mark-sm">LearnLoop</span>
-          <span className="footer-about">About</span>
-          <span className="footer-contact">Contact</span>
-          <p className="footer-copy">
+      <footer className="border-t border-[#1a1a1a] py-8">
+        <div className={`${sectionInnerClass} flex items-center justify-between max-[640px]:flex-col max-[640px]:gap-[10px] max-[640px]:text-center`}>
+          <span className="text-white text-[14px] font-bold tracking-[-0.04em]">
+            LearnLoop
+          </span>
+          <span>About</span>
+          <span>Contact</span>
+          <p className="text-[#444444] text-[12px] m-0">
             © {new Date().getFullYear()} LearnLoop. All rights reserved.
           </p>
         </div>
       </footer>
-
     </div>
   );
 };
