@@ -17,7 +17,8 @@ const NAV_LINKS = [
   { label: "About", href:"/about"},
   { label: "Practice", href: "/practice" },
   { label: "Dashboard", href: "/dashboard" },
-  {label: "Contact", href:"/contact"},
+  {label: "Contact", href: "/contact"},
+  {label: "Resume Builder", href: "/resume-builder"},
 ];
 
 const LEARN_LINKS = [
