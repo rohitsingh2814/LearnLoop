@@ -25,7 +25,7 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#080808] flex items-center justify-center py-12 px-5 font-sans">
+    <div className="min-h-screen w-full bg-background flex items-center justify-center py-12 px-5 font-sans">
       <motion.div
         initial={{ opacity: 0, y: -32 }}
         animate={{ opacity: 1, y: 0 }}
@@ -33,8 +33,8 @@ const Auth = () => {
         className="w-full max-w-[400px] bg-[#0e0e0e] border border-[#222222] rounded-[16px] py-10 px-9"
       >
         {/* Logo */}
-        <div className="flex items-center justify-center gap-[10px] mb-9">
-          <div className="w-9 h-9 bg-white text-[#080808] rounded-[8px] flex items-center justify-center">
+        <div className="flex items-center justify-center gap-2.5 mb-9">
+          <div className="w-9 h-9 bg-white text-background rounded-lg flex items-center justify-center">
             <IoMdInfinite size={22} />
           </div>
           <span className="text-white text-[17px] font-bold tracking-[-0.04em]">

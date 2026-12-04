@@ -31,11 +31,11 @@ const features = [
 ];
 
 const sectionInnerClass = "w-[min(100%-64px,1200px)] max-[640px]:w-[calc(100%-40px)] mx-auto";
-const eyebrowClass = "inline-block text-[#444444] text-[10px] font-bold tracking-[0.18em] mb-[18px]";
+const eyebrowClass = "inline-block text-[#444444] text-[10px] font-bold tracking-[0.18em] mb-4.5";
 const heroBtnBaseClass =
-  "min-h-[42px] px-5 inline-flex items-center justify-center rounded-[9px] text-[13px] font-semibold no-underline transition-all duration-200 ease-in-out hover:-translate-y-0.5";
+  "min-h-[42px] px-5 inline-flex items-center justify-center rounded-button text-[13px] font-semibold no-underline transition-all duration-200 ease-in-out hover:-translate-y-0.5";
 const primaryBtnClass =
-  "bg-white text-[#080808] border border-white hover:bg-[#dddddd] hover:border-[#dddddd]";
+  "bg-white text-background border border-white hover:bg-[#dddddd] hover:border-[#dddddd]";
 const secondaryBtnClass =
   "bg-transparent text-[#cccccc] border border-[#333333] hover:bg-[#141414] hover:border-[#555555]";
 
@@ -44,7 +44,7 @@ const Home = () => {
 
   return (
     <div
-      className="min-h-screen w-full bg-[#080808] text-white font-sans overflow-x-clip relative"
+      className="min-h-screen w-full bg-background text-white font-sans overflow-x-clip relative"
       id="home"
       ref={containerRef}
     >
@@ -71,16 +71,16 @@ const Home = () => {
       <section className="w-[min(100%-64px,1440px)] max-[640px]:w-[calc(100%-40px)] min-h-[calc(100vh-56px)] max-[1024px]:min-h-0 mx-auto grid grid-cols-3 max-[1024px]:grid-cols-2 max-[640px]:flex max-[640px]:flex-col items-center max-[640px]:items-stretch gap-0 max-[1024px]:gap-y-12 max-[640px]:gap-9 pb-16 max-[1024px]:pt-[72px] max-[1024px]:pb-24 max-[640px]:pt-12 max-[640px]:pb-[72px]">
         {/* Left */}
         <div className="z-[2] pr-6 max-[1024px]:pr-0 max-[1024px]:col-start-1 max-[1024px]:row-start-1">
-          <span className="inline-block text-[#555555] text-[10px] font-semibold tracking-[0.18em] mb-6">
+          <span className="inline-block text-subtle text-[10px] font-semibold tracking-[0.18em] mb-6">
             AI-POWERED CAREER PLATFORM
           </span>
 
           <h1 className="text-white text-[clamp(40px,3.5vw,64px)] max-[640px]:text-[clamp(38px,10vw,56px)] leading-[1.04] tracking-[-0.065em] font-medium mb-5">
             Understand your skills.<br />
-            <span className="text-[#555555]">Define your future.</span>
+            <span className="text-subtle">Define your future.</span>
           </h1>
 
-          <p className="max-w-[380px] text-[#777777] text-[15px] leading-[1.75] mb-9">
+          <p className="max-w-[380px] text-muted text-[15px] leading-[1.75] mb-9">
             Discover your strengths, identify skill gaps, and build the
             competencies needed to achieve your career goals.
           </p>
@@ -100,7 +100,7 @@ const Home = () => {
           {valueProps.map((v) => (
             <div
               key={v.label}
-              className="flex items-start gap-[14px] max-[1024px]:flex-1 max-[1024px]:min-w-[200px]"
+              className="flex items-start gap-3.5 max-[1024px]:flex-1 max-[1024px]:min-w-[200px]"
             >
               <span className="w-[6px] h-[6px] shrink-0 rounded-full bg-white mt-[7px] shadow-[0_0_8px_rgba(255,255,255,0.25)]" />
               <div>
@@ -117,7 +117,7 @@ const Home = () => {
       </section>
 
       {/* ══════════ HOW IT WORKS ══════════ */}
-      <section className="border-t border-[#1a1a1a] py-[100px]" id="how-it-works">
+      <section className="border-t border-[#1a1a1a] py-25" id="how-it-works">
         <div className={sectionInnerClass}>
           <div className="mb-14">
             <span className={eyebrowClass}>HOW IT WORKS</span>
@@ -129,7 +129,7 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-4 max-[1024px]:grid-cols-2 max-[640px]:grid-cols-1 gap-px bg-[#1a1a1a] border border-[#1a1a1a] rounded-[14px] overflow-hidden">
+          <div className="grid grid-cols-4 max-[1024px]:grid-cols-2 max-[640px]:grid-cols-1 gap-px bg-[#1a1a1a] border border-[#1a1a1a] rounded-card overflow-hidden">
             {steps.map((s) => (
               <div
                 key={s.n}
@@ -138,7 +138,7 @@ const Home = () => {
                 <span className="block text-[#333333] text-[11px] font-bold tracking-[0.1em] mb-5">
                   {s.n}
                 </span>
-                <h3 className="text-white text-[16px] font-semibold tracking-[-0.03em] mb-[10px]">
+                <h3 className="text-white text-[16px] font-semibold tracking-[-0.03em] mb-2.5">
                   {s.title}
                 </h3>
                 <p className="text-[#666666] text-[13px] leading-[1.65] m-0">
@@ -151,7 +151,7 @@ const Home = () => {
       </section>
 
       {/* ══════════ FEATURES ══════════ */}
-      <section className="border-t border-[#1a1a1a] py-[100px] bg-[#0a0a0a]" id="features">
+      <section className="border-t border-[#1a1a1a] py-25 bg-[#0a0a0a]" id="features">
         <div className={sectionInnerClass}>
           <div className="mb-14">
             <span className={eyebrowClass}>PLATFORM FEATURES</span>
@@ -163,7 +163,7 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-4 max-[1024px]:grid-cols-2 max-[640px]:grid-cols-1 gap-px bg-[#1a1a1a] border border-[#1a1a1a] rounded-[14px] overflow-hidden">
+          <div className="grid grid-cols-4 max-[1024px]:grid-cols-2 max-[640px]:grid-cols-1 gap-px bg-[#1a1a1a] border border-[#1a1a1a] rounded-card overflow-hidden">
             {features.map((f) => (
               <div
                 key={f.title}
@@ -172,7 +172,7 @@ const Home = () => {
                 <h3 className="text-[#dddddd] text-[14px] font-semibold tracking-[-0.02em] mb-2">
                   {f.title}
                 </h3>
-                <p className="text-[#555555] text-[12px] leading-[1.65] m-0">
+                <p className="text-subtle text-[12px] leading-[1.65] m-0">
                   {f.desc}
                 </p>
               </div>
@@ -205,7 +205,7 @@ const Home = () => {
 
       {/* ══════════ FOOTER ══════════ */}
       <footer className="border-t border-[#1a1a1a] py-8">
-        <div className={`${sectionInnerClass} flex items-center justify-between max-[640px]:flex-col max-[640px]:gap-[10px] max-[640px]:text-center`}>
+        <div className={`${sectionInnerClass} flex items-center justify-between max-[640px]:flex-col max-[640px]:gap-2.5 max-[640px]:text-center`}>
           <span className="text-white text-[14px] font-bold tracking-[-0.04em]">
             LearnLoop
           </span>

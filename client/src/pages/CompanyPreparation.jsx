@@ -11,10 +11,10 @@ export default function CompanyPreparation() {
       description="Explore company-specific aptitude, technical and interview content."
     >
       <section className="mt-6">
-        <div className="grid grid-cols-2 max-[640px]:grid-cols-1 gap-[14px]">
+        <div className="grid grid-cols-2 max-[640px]:grid-cols-1 gap-3.5">
           {companies.map((company) => (
             <article
-              className="p-[22px] border border-[#292929] rounded-[14px] bg-[#111111] min-h-[300px]"
+              className="p-5.5 border border-border rounded-card bg-[#111111] min-h-[300px]"
               key={company.name}
             >
               <div className="flex items-center justify-between gap-3 mb-2">
@@ -25,7 +25,7 @@ export default function CompanyPreparation() {
               </div>
               <div className="mt-[14px]">
                 <strong className="text-[#cccccc] text-[12px]">Aptitude</strong>
-                <div className="flex flex-wrap gap-[6px] mt-2">
+                <div className="flex flex-wrap gap-1.5 mt-2">
                   {company.aptitude.map((topic) => (
                     <span className={tagClass} key={topic}>
                       {topic}
@@ -35,7 +35,7 @@ export default function CompanyPreparation() {
               </div>
               <div className="mt-[14px]">
                 <strong className="text-[#cccccc] text-[12px]">Technical</strong>
-                <div className="flex flex-wrap gap-[6px] mt-2">
+                <div className="flex flex-wrap gap-1.5 mt-2">
                   {company.technical.map((topic) => (
                     <span className={tagClass} key={topic}>
                       {topic}
@@ -43,13 +43,13 @@ export default function CompanyPreparation() {
                   ))}
                 </div>
               </div>
-              <p className="mt-4 mb-0 text-[#777777] text-[12px] leading-[1.6]">
+              <p className="mt-4 mb-0 text-muted text-[12px] leading-[1.6]">
                 <strong className="text-[#cccccc] text-[12px]">Interview:</strong>{" "}
                 {company.interview}
               </p>
               <button
                 type="button"
-                className="btn btn-secondary w-full mt-[18px]"
+                className="btn btn-secondary w-full mt-4.5"
               >
                 Open preparation kit
               </button>

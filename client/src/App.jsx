@@ -15,6 +15,7 @@ import ResumeBuilder from './pages/ResumeBuilder';
 import CompanyPreparation from './pages/CompanyPreparation';
 import Leaderboard from './pages/Leaderboard';
 import PerformanceAnalytics from './pages/PerformanceAnalytics';
+import PracticeQuestions from './components/PracticeQuestions';
 
 
 // Load the compiler only when its route is opened
@@ -36,6 +37,7 @@ const App = () => {
       <Route path="/company-preparation" element={<CompanyPreparation />} />
       <Route path="/leaderboard" element={<Leaderboard />} />
       <Route path="/performance-analytics" element={<PerformanceAnalytics />} />
+      <Route path="/practice-questions" element={<PracticeQuestions/>}/>
 
       {/* Lazy-loaded compiler page */}
       <Route

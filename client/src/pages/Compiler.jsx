@@ -145,7 +145,7 @@ function ToolButton({
   return (
     <button
       type="button"
-      className="min-w-[34px] min-h-[34px] max-[400px]:min-w-[30px] max-[400px]:min-h-[30px] inline-flex items-center justify-center gap-[6px] py-[7px] px-[9px] max-[400px]:p-[5px] m-0 bg-[#292929] text-[#bfbfbf] border border-[#404040] rounded-[5px] text-[12px] font-medium cursor-pointer transition-colors duration-150 ease-in-out hover:not-disabled:bg-[#383838] hover:not-disabled:text-white hover:not-disabled:border-[#525252] active:not-disabled:bg-[#454545] disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#60a5fa] focus-visible:outline-offset-[-2px]"
+      className="min-w-8.5 min-h-8.5 max-[400px]:min-w-7.5 max-[400px]:min-h-7.5 inline-flex items-center justify-center gap-1.5 py-1.75 px-2.25 max-[400px]:p-1.25 m-0 bg-border text-[#bfbfbf] border border-[#404040] rounded-[5px] text-[12px] font-medium cursor-pointer transition-colors duration-150 ease-in-out hover:not-disabled:bg-[#383838] hover:not-disabled:text-white hover:not-disabled:border-[#525252] active:not-disabled:bg-border-hover disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#60a5fa] focus-visible:-outline-offset-2"
       title={label}
       aria-label={label}
       onClick={onClick}
@@ -277,7 +277,7 @@ function ResizeHandle({
 
   return (
     <div
-      className={`group relative flex items-center justify-center bg-transparent rounded-[4px] touch-none select-none transition-colors duration-150 ease-in-out hover:bg-[#252525] active:bg-[#252525] focus-visible:outline-2 focus-visible:outline-[#60a5fa] focus-visible:outline-offset-[-2px] max-[768px]:hidden ${
+      className={`group relative flex items-center justify-center bg-transparent rounded-sm touch-none select-none transition-colors duration-150 ease-in-out hover:bg-[#252525] active:bg-[#252525] focus-visible:outline-2 focus-visible:outline-[#60a5fa] focus-visible:-outline-offset-2 max-[768px]:hidden ${
         isVertical
           ? "w-2 h-full cursor-col-resize"
           : "w-full h-2 cursor-row-resize"
@@ -296,8 +296,8 @@ function ResizeHandle({
       title="Drag to resize. Double-click to reset."
     >
       <div
-        className={`bg-[#525252] rounded-[4px] pointer-events-none transition-colors duration-150 ease-in-out group-hover:bg-[#60a5fa] group-active:bg-[#60a5fa] group-focus-visible:bg-[#60a5fa] ${
-          isVertical ? "w-[3px] h-10" : "w-10 h-[3px]"
+        className={`bg-[#525252] rounded-sm pointer-events-none transition-colors duration-150 ease-in-out group-hover:bg-[#60a5fa] group-active:bg-[#60a5fa] group-focus-visible:bg-[#60a5fa] ${
+          isVertical ? "w-0.75 h-10" : "w-10 h-0.75"
         }`}
       />
     </div>
@@ -882,25 +882,25 @@ function Compiler() {
         : "Auto-save enabled";
 
   const panelClass =
-    "min-w-0 min-h-0 flex flex-col bg-[#151515] border border-[#303030] rounded-[8px] overflow-hidden";
+    "min-w-0 min-h-0 flex flex-col bg-[#151515] border border-[#303030] rounded-lg overflow-hidden";
   const toolbarClass =
-    "min-h-[52px] shrink-0 flex items-center justify-between flex-wrap gap-[10px] max-[400px]:gap-2 py-[10px] px-[14px] max-[400px]:p-[10px] bg-[#1c1c1c] border-b border-[#303030]";
+    "min-h-[52px] shrink-0 flex items-center justify-between flex-wrap gap-2.5 max-[400px]:gap-2 py-2.5 px-3.5 max-[400px]:p-[10px] bg-[#1c1c1c] border-b border-[#303030]";
   const panelTitleClass =
     "flex items-center gap-2 text-[14px] max-[400px]:text-[12px] font-semibold text-[#e5e5e5]";
-  const actionsClass = "flex items-center flex-wrap gap-2 max-[400px]:gap-[6px]";
+  const actionsClass = "flex items-center flex-wrap gap-2 max-[400px]:gap-1.5";
   const errorLabelClass =
     "block mb-2 text-[#f87171] font-[Arial,sans-serif] text-[12px] font-semibold";
   const errorTextClass =
-    "m-0 p-3 bg-[rgba(239,68,68,0.05)] border border-[rgba(239,68,68,0.15)] rounded-[6px] text-[#fca5a5] font-[Consolas,'Courier_New',monospace] text-[13px] leading-[1.6] whitespace-pre-wrap [overflow-wrap:anywhere]";
+    "m-0 p-3 bg-[rgba(239,68,68,0.05)] border border-[rgba(239,68,68,0.15)] rounded-md text-[#fca5a5] font-[Consolas,'Courier_New',monospace] text-[13px] leading-[1.6] whitespace-pre-wrap wrap-anywhere";
 
   return (
     <div
-      className="box-border relative w-full h-dvh min-h-[420px] flex flex-col bg-[#0a0a0a] text-white font-[Arial,sans-serif] [&:fullscreen]:w-full [&:fullscreen]:h-full [&:fullscreen]:bg-[#0a0a0a] max-[768px]:h-auto max-[768px]:min-h-dvh max-[768px]:[&:fullscreen]:overflow-y-auto"
+      className="box-border relative w-full h-dvh min-h-105 flex flex-col bg-[#0a0a0a] text-white font-[Arial,sans-serif] [&:fullscreen]:w-full [&:fullscreen]:h-full [&:fullscreen]:bg-[#0a0a0a] max-[768px]:h-auto max-[768px]:min-h-dvh max-[768px]:[&:fullscreen]:overflow-y-auto"
       ref={pageRef}
     >
 
       {/* HEADER */}
-      <header className="h-16 shrink-0 flex items-center gap-6 max-[768px]:gap-4 max-[400px]:gap-[10px] px-6 max-[768px]:px-4 bg-[#111111] border-b border-[#292929]">
+      <header className="h-16 shrink-0 flex items-center gap-6 max-[768px]:gap-4 max-[400px]:gap-2.5 px-6 max-[768px]:px-4 bg-[#111111] border-b border-border">
 
         <h1 className="m-0 text-[26px] max-[768px]:text-[22px] font-bold leading-[1.2] tracking-[-1px] text-white">
           LearnLoop.
@@ -912,14 +912,14 @@ function Compiler() {
 
         {/* CONNECTION STATUS */}
         <div
-          className={`flex items-center gap-[7px] ml-auto text-[12px] max-[768px]:text-[11px] font-medium ${
+          className={`flex items-center gap-1.75 ml-auto text-[12px] max-[768px]:text-[11px] font-medium ${
             isOnline
               ? "text-[#4ade80]"
               : "text-[#fbbf24]"
           }`}
         >
           {isOnline ? (
-            <span className="w-[7px] h-[7px] rounded-full bg-[#4ade80]" />
+            <span className="w-1.75 h-1.75 rounded-full bg-[#4ade80]" />
           ) : (
             <WifiOff size={14} />
           )}
@@ -949,7 +949,7 @@ function Compiler() {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className={`absolute top-[76px] right-5 z-[1000] flex items-center gap-[10px] max-w-[calc(100%-40px)] py-[13px] px-[18px] border rounded-[8px] shadow-[0_8px_24px_rgba(0,0,0,0.35)] text-[13px] font-medium pointer-events-none ${
+          className={`absolute top-19 right-5 z-1000 flex items-center gap-2.5 max-w-[calc(100%-40px)] py-3.25 px-4.5 border rounded-lg shadow-[0_8px_24px_rgba(0,0,0,0.35)] text-[13px] font-medium pointer-events-none ${
             notification.type === "error"
               ? "bg-[#301b1b] text-[#f87171] border-[#743333]"
               : "bg-[#15291c] text-[#4ade80] border-[#285f38]"
@@ -976,7 +976,7 @@ function Compiler() {
       >
 
         {/* LEFT SIDE - CODE EDITOR */}
-        <section className={`${panelClass} max-[768px]:h-[500px]`}>
+        <section className={`${panelClass} max-[768px]:h-125`}>
 
           {/* CODE EDITOR TOOLBAR */}
           <div className={toolbarClass}>
@@ -1013,7 +1013,7 @@ function Compiler() {
 
               {/* LANGUAGE DROPDOWN */}
               <select
-                className="min-w-[100px] max-[400px]:min-w-[80px] py-[7px] px-3 max-[400px]:py-[6px] max-[400px]:px-2 bg-[#292929] text-white border border-[#404040] rounded-[5px] text-[13px] cursor-pointer [color-scheme:dark] hover:not-disabled:bg-[#333333] focus:outline-none focus:border-[#737373] disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#60a5fa] focus-visible:outline-offset-[-2px]"
+                className="min-w-25 max-[400px]:min-w-20 py-1.75 px-3 max-[400px]:py-1.5 max-[400px]:px-2 bg-border text-white border border-[#404040] rounded-[5px] text-[13px] cursor-pointer scheme-dark hover:not-disabled:bg-[#333333] focus:outline-none focus:border-[#737373] disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#60a5fa] focus-visible:-outline-offset-2"
                 aria-label="Programming language"
                 value={language}
                 onChange={handleLanguageChange}
@@ -1035,7 +1035,7 @@ function Compiler() {
               {/* RUN BUTTON */}
               <button
                 type="button"
-                className="min-w-[85px] max-[400px]:min-w-[65px] flex items-center justify-center gap-[7px] py-2 px-4 max-[400px]:py-[7px] max-[400px]:px-3 bg-[#238636] text-white border-none rounded-[5px] text-[13px] font-semibold cursor-pointer transition-colors duration-200 ease-in-out hover:not-disabled:bg-[#2ea043] active:not-disabled:bg-[#1f7630] disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#60a5fa] focus-visible:outline-offset-[-2px]"
+                className="min-w-21.25 max-[400px]:min-w-16.25 flex items-center justify-center gap-1.75 py-2 px-4 max-[400px]:py-1.75 max-[400px]:px-3 bg-[#238636] text-white border-none rounded-[5px] text-[13px] font-semibold cursor-pointer transition-colors duration-200 ease-in-out hover:not-disabled:bg-[#2ea043] active:not-disabled:bg-[#1f7630] disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#60a5fa] focus-visible:-outline-offset-2"
                 onClick={handleRunCode}
                 disabled={isRunning}
                 title="Run code (Ctrl + Enter)"
@@ -1149,11 +1149,11 @@ function Compiler() {
           </div>
 
           {/* AUTO-SAVE STATUS BAR */}
-          <div className="min-h-[34px] shrink-0 flex items-center justify-between flex-wrap gap-2 py-[6px] px-[14px] bg-[#1c1c1c] border-t border-[#303030]">
+          <div className="min-h-8.5 shrink-0 flex items-center justify-between flex-wrap gap-2 py-1.5 px-3.5 bg-[#1c1c1c] border-t border-[#303030]">
 
             <div
               role="status"
-              className={`flex items-center gap-[7px] text-[12px] max-[400px]:text-[10px] font-medium ${
+              className={`flex items-center gap-1.75 text-[12px] max-[400px]:text-[10px] font-medium ${
                 hasStorageError
                   ? "text-[#f87171]"
                   : "text-[#4ade80]"
@@ -1220,7 +1220,7 @@ function Compiler() {
             </div>
 
             <textarea
-              className="flex-1 block w-full min-h-0 p-[18px] m-0 bg-[#151515] text-[#e5e5e5] border-none outline-none resize-none font-[Consolas,'Courier_New',monospace] text-[15px] leading-[1.6] [tab-size:4] overflow-auto placeholder:text-[#737373] focus-visible:outline-2 focus-visible:outline-[#60a5fa] focus-visible:outline-offset-[-2px] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-[#151515] [&::-webkit-scrollbar-thumb]:bg-[#404040] [&::-webkit-scrollbar-thumb]:rounded-[4px] [&::-webkit-scrollbar-thumb:hover]:bg-[#606060]"
+              className="flex-1 block w-full min-h-0 p-4.5 m-0 bg-[#151515] text-[#e5e5e5] border-none outline-none resize-none font-[Consolas,'Courier_New',monospace] text-[15px] leading-[1.6] [tab-size:4] overflow-auto placeholder:text-[#737373] focus-visible:outline-2 focus-visible:outline-[#60a5fa] focus-visible:-outline-offset-2 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-[#151515] [&::-webkit-scrollbar-thumb]:bg-[#404040] [&::-webkit-scrollbar-thumb]:rounded-sm [&::-webkit-scrollbar-thumb:hover]:bg-[#606060]"
               aria-label="Custom input"
               value={inputs[language]}
               onChange={handleInputChange}
@@ -1273,7 +1273,7 @@ function Compiler() {
 
             {/* EXECUTION RESULTS */}
             <div
-              className="flex-1 min-h-0 m-0 p-4 bg-[#151515] text-[#e5e5e5] font-[Consolas,'Courier_New',monospace] text-[14px] leading-[1.6] overflow-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-[#151515] [&::-webkit-scrollbar-thumb]:bg-[#404040] [&::-webkit-scrollbar-thumb]:rounded-[4px] [&::-webkit-scrollbar-thumb:hover]:bg-[#606060]"
+              className="flex-1 min-h-0 m-0 p-4 bg-[#151515] text-[#e5e5e5] font-[Consolas,'Courier_New',monospace] text-[14px] leading-[1.6] overflow-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-[#151515] [&::-webkit-scrollbar-thumb]:bg-[#404040] [&::-webkit-scrollbar-thumb]:rounded-sm [&::-webkit-scrollbar-thumb:hover]:bg-[#606060]"
               aria-live="polite"
               aria-busy={isRunning}
             >
@@ -1281,7 +1281,7 @@ function Compiler() {
               {isRunning ? (
 
                 /* EXECUTION LOADING STATE */
-                <div className="min-h-[140px] h-full flex flex-col items-center justify-center gap-3 text-center font-[Arial,sans-serif] text-[#4ade80]">
+                <div className="min-h-35 h-full flex flex-col items-center justify-center gap-3 text-center font-[Arial,sans-serif] text-[#4ade80]">
 
                   <Loader2
                     size={25}
@@ -1304,7 +1304,7 @@ function Compiler() {
 
                   {/* EXECUTION STATUS */}
                   <div
-                    className={`flex items-center gap-[10px] py-3 px-[14px] mb-4 rounded-[6px] font-[Arial,sans-serif] text-[14px] max-[400px]:text-[12px] font-semibold [overflow-wrap:anywhere] ${
+                    className={`flex items-center gap-2.5 py-3 px-3.5 mb-4 rounded-md font-[Arial,sans-serif] text-[14px] max-[400px]:text-[12px] font-semibold wrap-anywhere ${
                       result.success
                         ? "bg-[rgba(34,197,94,0.1)] text-[#4ade80] border border-[rgba(34,197,94,0.2)]"
                         : "bg-[rgba(239,68,68,0.1)] text-[#f87171] border border-[rgba(239,68,68,0.2)]"
@@ -1332,7 +1332,7 @@ function Compiler() {
                         Standard Output
                       </span>
 
-                      <pre className="m-0 p-3 bg-[#1e1e1e] border border-[#303030] rounded-[6px] text-[#e5e5e5] font-[Consolas,'Courier_New',monospace] text-[14px] leading-[1.6] whitespace-pre-wrap [overflow-wrap:anywhere]">
+                      <pre className="m-0 p-3 bg-[#1e1e1e] border border-[#303030] rounded-md text-[#e5e5e5] font-[Consolas,'Courier_New',monospace] text-[14px] leading-[1.6] whitespace-pre-wrap wrap-anywhere">
                         {result.output}
                       </pre>
 
@@ -1371,7 +1371,7 @@ function Compiler() {
 
                   {/* ADDITIONAL MESSAGE */}
                   {result.message && (
-                    <div className="mt-3 text-[#a3a3a3] text-[13px] leading-[1.6] whitespace-pre-wrap [overflow-wrap:anywhere]">
+                    <div className="mt-3 text-[#a3a3a3] text-[13px] leading-[1.6] whitespace-pre-wrap wrap-anywhere">
                       {result.message}
                     </div>
                   )}

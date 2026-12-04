@@ -42,20 +42,20 @@ const eyebrowClass = "inline-block text-[#444444] text-[10px] font-bold tracking
 
 export default function About() {
   return (
-    <main className="min-h-screen bg-[#080808] text-white font-sans">
+    <main className="min-h-screen bg-background text-white font-sans">
       {/* Navbar  */}
       <Navbar />
       <Crosshair />
 
       {/* ── HERO ── */}
-      <section className="pt-[100px] pb-[90px] border-b border-[#161616]">
+      <section className="pt-25 pb-22.5 border-b border-[#161616]">
         <div className={containerClass}>
           <span className={eyebrowClass}>ABOUT LEARNLOOP</span>
           <h1 className="text-[clamp(38px,5vw,72px)] font-medium tracking-[-0.065em] leading-[1.04] text-white mb-5">
             Built for learners<br />
             <span className="text-[#444444]">serious about their careers.</span>
           </h1>
-          <p className="text-[#666666] text-[16px] leading-[1.8] max-w-[580px] m-0">
+          <p className="text-[#666666] text-[16px] leading-[1.8] max-w-145 m-0">
             LearnLoop is an AI-powered adaptive learning and competency assessment
             platform designed to help you understand your skills, close gaps, and
             prepare for real-world placement opportunities.
@@ -64,14 +64,14 @@ export default function About() {
       </section>
 
       {/* ── FEATURES ── */}
-      <section className="py-[90px] border-b border-[#161616]">
+      <section className="py-22.5 border-b border-[#161616]">
         <div className={containerClass}>
           <span className={eyebrowClass}>WHAT WE OFFER</span>
-          <h2 className="text-white text-[clamp(24px,2.8vw,40px)] font-medium tracking-[-0.05em] mt-[10px] mb-12">
+          <h2 className="text-white text-[clamp(24px,2.8vw,40px)] font-medium tracking-[-0.05em] mt-2.5 mb-12">
             Four pillars of preparation
           </h2>
 
-          <div className="grid grid-cols-2 max-[768px]:grid-cols-1 gap-px bg-[#1a1a1a] border border-[#1a1a1a] rounded-[14px] overflow-hidden">
+          <div className="grid grid-cols-2 max-[768px]:grid-cols-1 gap-px bg-[#1a1a1a] border border-[#1a1a1a] rounded-card overflow-hidden">
             {features.map((f) => (
               <div
                 key={f.n}
@@ -80,10 +80,10 @@ export default function About() {
                 <span className="block text-[#2e2e2e] text-[11px] font-bold tracking-[0.08em] mb-4">
                   {f.n}
                 </span>
-                <h3 className="text-[#dddddd] text-[16px] font-semibold tracking-[-0.025em] mb-[10px]">
+                <h3 className="text-[#dddddd] text-[16px] font-semibold tracking-[-0.025em] mb-2.5">
                   {f.title}
                 </h3>
-                <p className="text-[#555555] text-[13px] leading-[1.7] m-0">
+                <p className="text-subtle text-[13px] leading-[1.7] m-0">
                   {f.desc}
                 </p>
               </div>
@@ -93,27 +93,27 @@ export default function About() {
       </section>
 
       {/* ── HOW IT WORKS ── */}
-      <section className="py-[90px] border-b border-[#161616] bg-[#060606]">
+      <section className="py-22.5 border-b border-[#161616] bg-[#060606]">
         <div className={containerClass}>
           <span className={eyebrowClass}>HOW IT WORKS</span>
-          <h2 className="text-white text-[clamp(24px,2.8vw,40px)] font-medium tracking-[-0.05em] mt-[10px] mb-12">
+          <h2 className="text-white text-[clamp(24px,2.8vw,40px)] font-medium tracking-[-0.05em] mt-2.5 mb-12">
             A simple, proven journey
           </h2>
 
-          <div className="flex flex-col gap-0 border border-[#1a1a1a] rounded-[14px] overflow-hidden">
+          <div className="flex flex-col gap-0 border border-[#1a1a1a] rounded-card overflow-hidden">
             {steps.map(([n, title, desc]) => (
               <div
                 key={n}
-                className="flex items-start gap-7 px-8 py-7 bg-[#060606] border-b border-[#141414] last:border-b-0 transition-colors duration-200 ease-in-out hover:bg-[#0c0c0c]"
+                className="flex items-start gap-7 px-8 py-7 bg-[#060606] border-b border-card last:border-b-0 transition-colors duration-200 ease-in-out hover:bg-[#0c0c0c]"
               >
-                <div className="shrink-0 w-9 h-9 rounded-[8px] bg-[#111111] border border-[#252525] text-[#444444] text-[11px] font-bold tracking-[0.05em] flex items-center justify-center">
+                <div className="shrink-0 w-9 h-9 rounded-lg bg-[#111111] border border-[#252525] text-[#444444] text-[11px] font-bold tracking-[0.05em] flex items-center justify-center">
                   {n}
                 </div>
                 <div>
-                  <h3 className="text-[#dddddd] text-[15px] font-semibold tracking-[-0.025em] mb-[6px]">
+                  <h3 className="text-[#dddddd] text-[15px] font-semibold tracking-[-0.025em] mb-1.5">
                     {title}
                   </h3>
-                  <p className="text-[#555555] text-[13px] leading-[1.65] m-0">
+                  <p className="text-subtle text-[13px] leading-[1.65] m-0">
                     {desc}
                   </p>
                 </div>
@@ -124,11 +124,11 @@ export default function About() {
       </section>
 
       {/* ── MISSION ── */}
-      <section className="py-[90px] border-b border-[#161616]">
-        <div className={`${containerClass} grid grid-cols-2 max-[768px]:grid-cols-1 gap-[72px] max-[768px]:gap-6 items-start`}>
+      <section className="py-22.5 border-b border-[#161616]">
+        <div className={`${containerClass} grid grid-cols-2 max-[768px]:grid-cols-1 gap-18 max-[768px]:gap-6 items-start`}>
           <div>
             <span className={eyebrowClass}>OUR MISSION</span>
-            <h2 className="text-white text-[clamp(24px,2.8vw,40px)] font-medium tracking-[-0.05em] mt-[10px] mb-0">
+            <h2 className="text-white text-[clamp(24px,2.8vw,40px)] font-medium tracking-[-0.05em] mt-2.5 mb-0">
               Making great careers accessible.
             </h2>
           </div>
@@ -142,14 +142,14 @@ export default function About() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="py-[100px] text-center">
+      <section className="py-25 text-center">
         <div className={containerClass}>
           <h2 className="text-white text-[clamp(28px,3.5vw,52px)] font-medium tracking-[-0.055em] mb-8">
             Start your journey today.
           </h2>
           <a
             href="/auth"
-            className="inline-flex items-center justify-center h-11 px-6 bg-white text-[#080808] border border-white rounded-[9px] text-[13px] font-semibold no-underline transition-all duration-200 ease-in-out hover:bg-[#dddddd] hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center h-11 px-6 bg-white text-background border border-white rounded-button text-[13px] font-semibold no-underline transition-all duration-200 ease-in-out hover:bg-[#dddddd] hover:-translate-y-0.5"
           >
             Get Started Free
           </a>
