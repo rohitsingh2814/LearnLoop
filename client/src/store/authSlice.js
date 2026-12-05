@@ -1,15 +1,12 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
+import { api } from "../services/api";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
-
+// Fetch the logged-in user using the HTTP-only session cookie
 export const fetchCurrentUser = createAsyncThunk(
   "auth/fetchCurrentUser",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${API_URL}/api/auth/me`, {
-        withCredentials: true,
-      });
+      const response = await api.get("/api/auth/me");
       return response.data?.user || null;
     } catch (error) {
       if (error.response?.status === 401) {
@@ -22,20 +19,15 @@ export const fetchCurrentUser = createAsyncThunk(
   }
 );
 
+// Verify Google ID token on the backend and store the returned profile
 export const loginWithGoogle = createAsyncThunk(
   "auth/loginWithGoogle",
   async (credential, { rejectWithValue }) => {
     try {
-      const loginResponse = await axios.post(
-        `${API_URL}/api/auth/google`,
-        { credential },
-        { withCredentials: true }
-      );
+      const loginResponse = await api.post("/api/auth/google", { credential });
 
       try {
-        const meResponse = await axios.get(`${API_URL}/api/auth/me`, {
-          withCredentials: true,
-        });
+        const meResponse = await api.get("/api/auth/me");
         if (meResponse.data?.user) {
           return meResponse.data.user;
         }
@@ -54,11 +46,7 @@ export const loginWithGoogle = createAsyncThunk(
 
 export const logoutUser = createAsyncThunk("auth/logoutUser", async () => {
   try {
-    await axios.post(
-      `${API_URL}/api/auth/logout`,
-      {},
-      { withCredentials: true }
-    );
+    await api.post("/api/auth/logout", {});
   } catch {
     // Clear local session state regardless of network result
   }

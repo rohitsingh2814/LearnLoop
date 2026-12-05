@@ -33,11 +33,11 @@ const Auth = () => {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: "easeOut" }}
-        className="w-full max-w-[400px] bg-white border border-zinc-200 rounded-[16px] py-10 px-9 shadow-sm"
+        className="w-full max-w-100 bg-white border border-zinc-200 rounded-2xl py-10 px-9 shadow-sm"
       >
         {/* Logo */}
-        <div className="flex items-center justify-center gap-[10px] mb-9">
-          <div className="w-9 h-9 bg-zinc-950 text-white rounded-[8px] flex items-center justify-center">
+        <div className="flex items-center justify-center gap-2.5 mb-9">
+          <div className="w-9 h-9 bg-zinc-950 text-white rounded-lg flex items-center justify-center">
             <IoMdInfinite size={22} />
           </div>
           <span className="text-zinc-950 text-[17px] font-bold tracking-[-0.04em]">
@@ -46,7 +46,7 @@ const Auth = () => {
         </div>
 
         {/* Heading */}
-        <h1 className="text-zinc-950 text-[24px] font-semibold tracking-[-0.04em] leading-[1.2] text-center mb-[14px]">
+        <h1 className="text-zinc-950 text-[24px] font-semibold tracking-[-0.04em] leading-[1.2] text-center mb-3.5">
           Your AI-powered
           <br />
           career companion.

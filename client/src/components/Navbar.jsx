@@ -129,8 +129,8 @@ const Navbar = () => {
   const firstName = userData?.name?.trim().split(/\s+/)[0] || "Account";
 
   return (
-    <div className="sticky top-0 z-[1000] w-full border-b border-zinc-200 bg-white/90 backdrop-blur-md">
-      <header className="mx-auto flex min-h-[72px] w-[92%] max-w-[1440px] items-center justify-between gap-8 max-[720px]:min-h-[64px]">
+    <div className="sticky top-0 z-1000 w-full border-b border-zinc-200 bg-white/90 backdrop-blur-md">
+      <header className="mx-auto flex min-h-18 w-[92%] max-w-360 items-center justify-between gap-8 max-[720px]:min-h-16">
         {/* LOGO */}
         <div className="shrink-0">
           <Link
@@ -144,7 +144,7 @@ const Navbar = () => {
 
         {/* DESKTOP NAVIGATION */}
         <nav
-          className="flex items-center justify-center gap-8 max-[900px]:gap-[19px] max-[720px]:hidden"
+          className="flex items-center justify-center gap-8 max-[900px]:gap-4.75 max-[720px]:hidden"
           aria-label="Main navigation"
         >
           {NAV_LINKS.map((link) => (
@@ -156,9 +156,9 @@ const Navbar = () => {
                 handleProtectedLinkClick(event, link.requiresAuth)
               }
               className={({ isActive }) =>
-                `relative py-[10px] text-[13px] font-medium no-underline transition-colors ${
+                `relative py-2.5 text-[13px] font-medium no-underline transition-colors ${
                   isActive
-                    ? "text-zinc-950 after:absolute after:bottom-[2px] after:left-0 after:h-[1.5px] after:w-full after:bg-zinc-950"
+                    ? "text-zinc-950 after:absolute after:bottom-0.5 after:left-0 after:h-[1.5px] after:w-full after:bg-zinc-950"
                     : "text-zinc-500 hover:text-zinc-950"
                 }`
               }
@@ -176,7 +176,7 @@ const Navbar = () => {
           >
             <button
               type="button"
-              className="relative flex items-center gap-[7px] border-0 bg-transparent py-[10px] text-[13px] font-medium text-zinc-500 transition-colors hover:text-zinc-950"
+              className="relative flex items-center gap-1.75 border-0 bg-transparent py-2.5 text-[13px] font-medium text-zinc-500 transition-colors hover:text-zinc-950"
               aria-expanded={learnOpen}
               aria-haspopup="true"
               aria-controls="learn-dropdown-menu"
@@ -201,7 +201,7 @@ const Navbar = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6 }}
                   transition={{ duration: 0.16, ease: "easeOut" }}
-                  className="absolute left-[-65px] top-[calc(100%+12px)] z-20 w-[300px] rounded-[14px] border border-zinc-200 bg-white p-2 shadow-[0_18px_50px_rgba(15,23,42,0.1)]"
+                  className="absolute -left-16.25 top-[calc(100%+12px)] z-20 w-75 rounded-card border border-zinc-200 bg-white p-2 shadow-[0_18px_50px_rgba(15,23,42,0.1)]"
                   id="learn-dropdown-menu"
                   role="menu"
                 >
@@ -222,7 +222,7 @@ const Navbar = () => {
                             : undefined
                         }
                       >
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[9px] border border-zinc-200 bg-zinc-50 text-zinc-900">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-button border border-zinc-200 bg-zinc-50 text-zinc-900">
                           <Icon size={18} />
                         </span>
 
@@ -245,10 +245,10 @@ const Navbar = () => {
         </nav>
 
         {/* DESKTOP ACTIONS */}
-        <div className="flex items-center gap-[9px] max-[900px]:gap-[5px] max-[720px]:hidden">
+        <div className="flex items-center gap-2.25 max-[900px]:gap-1.25 max-[720px]:hidden">
           <Link
             to="/profile"
-            className="inline-flex min-h-[38px] items-center justify-center rounded-[8px] px-4 text-xs font-semibold text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 max-[900px]:px-[11px]"
+            className="inline-flex min-h-9.5 items-center justify-center rounded-lg px-4 text-xs font-semibold text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 max-[900px]:px-2.75"
             onClick={(event) => handleProtectedLinkClick(event, true)}
           >
             {userData ? firstName : "Profile"}
@@ -261,7 +261,7 @@ const Navbar = () => {
                 closeMenus();
                 dispatch(logoutUser());
               }}
-              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-[8px] border border-zinc-200 bg-white px-4 text-xs font-semibold text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950 max-[900px]:px-[11px]"
+              className="inline-flex min-h-9.5 items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-4 text-xs font-semibold text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950 max-[900px]:px-2.75"
             >
               <LogOut size={14} />
               Log Out
@@ -273,7 +273,7 @@ const Navbar = () => {
                 closeMenus();
                 dispatch(openAuthModal());
               }}
-              className="inline-flex min-h-[38px] items-center justify-center rounded-[8px] border border-zinc-950 bg-zinc-950 px-4 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 max-[900px]:px-[11px]"
+              className="inline-flex min-h-9.5 items-center justify-center rounded-lg border border-zinc-950 bg-zinc-950 px-4 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 max-[900px]:px-2.75"
             >
               Get Started
             </button>
@@ -296,12 +296,12 @@ const Navbar = () => {
       <div
         className={`overflow-hidden border-transparent opacity-0 transition-[max-height,opacity,border-color] duration-300 max-[720px]:block ${
           mobileOpen
-            ? "max-h-[650px] border-t border-zinc-200 bg-white opacity-100"
+            ? "max-h-162.5 border-t border-zinc-200 bg-white opacity-100"
             : "max-h-0"
         }`}
       >
         <nav
-          className="mx-auto flex w-[92%] flex-col gap-1 py-4 pb-[22px]"
+          className="mx-auto flex w-[92%] flex-col gap-1 py-4 pb-5.5"
           aria-label="Mobile navigation"
         >
           {NAV_LINKS.map((link) => (
@@ -314,8 +314,8 @@ const Navbar = () => {
               }
               className={({ isActive }) =>
                 isActive
-                  ? "flex w-full items-center justify-between rounded-[8px] bg-zinc-100 px-[10px] py-[13px] text-sm font-medium text-zinc-950 no-underline"
-                  : "flex w-full items-center justify-between rounded-[8px] px-[10px] py-[13px] text-sm text-zinc-600 no-underline transition-colors hover:bg-zinc-100 hover:text-zinc-950"
+                  ? "flex w-full items-center justify-between rounded-lg bg-zinc-100 px-2.5 py-3.25 text-sm font-medium text-zinc-950 no-underline"
+                  : "flex w-full items-center justify-between rounded-lg px-2.5 py-3.25 text-sm text-zinc-600 no-underline transition-colors hover:bg-zinc-100 hover:text-zinc-950"
               }
             >
               {link.label}
@@ -325,7 +325,7 @@ const Navbar = () => {
           <div>
             <button
               type="button"
-              className="flex w-full items-center justify-between rounded-[8px] border-0 bg-transparent px-[10px] py-[13px] text-left text-sm text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950"
+              className="flex w-full items-center justify-between rounded-lg border-0 bg-transparent px-2.5 py-3.25 text-left text-sm text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950"
               aria-expanded={learnOpen}
               onClick={() => setLearnOpen((previous) => !previous)}
             >
@@ -339,12 +339,12 @@ const Navbar = () => {
             </button>
 
             {learnOpen && (
-              <div className="flex flex-col pb-2 pl-[18px] pt-1">
+              <div className="flex flex-col pb-2 pl-4.5 pt-1">
                 {LEARN_LINKS.map((item) => (
                   <Link
                     key={item.label}
                     to={item.href}
-                    className="p-[11px] text-[13px] text-zinc-600 no-underline hover:text-zinc-950"
+                    className="p-2.75 text-[13px] text-zinc-600 no-underline hover:text-zinc-950"
                     onClick={(event) => handleProtectedLinkClick(event, true)}
                     target={item.newTab && userData ? "_blank" : undefined}
                     rel={
@@ -360,9 +360,9 @@ const Navbar = () => {
             )}
           </div>
 
-          <div className="mt-[14px] grid grid-cols-2 gap-[9px] border-t border-zinc-200 pt-4">
+          <div className="mt-3.5 grid grid-cols-2 gap-2.25 border-t border-zinc-200 pt-4">
             <Link
-              className="flex min-h-[42px] items-center justify-center rounded-[8px] border border-zinc-200 text-xs font-medium text-zinc-900 no-underline"
+              className="flex min-h-10.5 items-center justify-center rounded-lg border border-zinc-200 text-xs font-medium text-zinc-900 no-underline"
               to="/profile"
               onClick={(event) => handleProtectedLinkClick(event, true)}
             >
@@ -376,7 +376,7 @@ const Navbar = () => {
                   closeMenus();
                   dispatch(logoutUser());
                 }}
-                className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-[8px] border border-zinc-200 bg-zinc-50 text-xs font-semibold text-zinc-900"
+                className="flex min-h-10.5 items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 text-xs font-semibold text-zinc-900"
               >
                 <LogOut size={14} />
                 Log Out
@@ -388,7 +388,7 @@ const Navbar = () => {
                   closeMenus();
                   dispatch(openAuthModal());
                 }}
-                className="flex min-h-[42px] items-center justify-center rounded-[8px] border border-zinc-950 bg-zinc-950 text-xs font-bold text-white"
+                className="flex min-h-10.5 items-center justify-center rounded-lg border border-zinc-950 bg-zinc-950 text-xs font-bold text-white"
               >
                 Get Started
               </button>

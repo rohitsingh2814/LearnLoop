@@ -2,6 +2,8 @@ import { OAuth2Client } from "google-auth-library";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 import { broadcastEvent } from "../services/realtimeService.js";
+import sendEmail from "../utils/sendEmail.js";
+import { buildWelcomeEmail } from "../utils/emailTemplates.js";
 
 export const AUTH_COOKIE_NAME = "learnloop_token";
 
@@ -60,6 +62,7 @@ export const googleAuth = async (req, res) => {
     }
 
     const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+
     const ticket = await googleClient.verifyIdToken({
       idToken: credential,
       audience: process.env.GOOGLE_CLIENT_ID
@@ -82,6 +85,9 @@ export const googleAuth = async (req, res) => {
 
     let user = await User.findOne({ googleId });
 
+    // Track whether this is a new registration
+    let isNewUser = false;
+
     if (!user) {
       const existingUser = await User.findOne({ email });
 
@@ -101,6 +107,8 @@ export const googleAuth = async (req, res) => {
         role: "student",
         isVerified: true
       });
+
+      isNewUser = true;
     }
 
     if (!user.isActive) {
@@ -108,6 +116,17 @@ export const googleAuth = async (req, res) => {
         success: false,
         message: "Your account has been disabled"
       });
+    }
+
+    // Send a welcome email only on first-time sign-up (don't fail login if email fails)
+    if (isNewUser) {
+      try {
+        const welcomeEmail = buildWelcomeEmail({ name: user.name });
+        await sendEmail({ to: user.email, ...welcomeEmail });
+        console.log(`Welcome email sent to ${user.email}`);
+      } catch (emailError) {
+        console.error("Welcome email failed:", emailError.message);
+      }
     }
 
     const token = jwt.sign(
@@ -126,6 +145,7 @@ export const googleAuth = async (req, res) => {
       message: "Google authentication successful",
       user: formatUserProfile(user)
     });
+
   } catch (error) {
     console.error("Google Auth Error:", error);
 
