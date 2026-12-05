@@ -48,7 +48,7 @@ export default function About() {
       <Navbar />
 
       {/* ── HERO ── */}
-      <section className="pt-[96px] pb-[84px] border-b border-zinc-200">
+      <section className="pt-24 pb-21 border-b border-zinc-200">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -61,7 +61,7 @@ export default function About() {
             <br />
             <span className="text-zinc-400">serious about their careers.</span>
           </h1>
-          <p className="text-zinc-500 text-[16px] leading-[1.8] max-w-[580px] m-0">
+          <p className="text-zinc-500 text-[16px] leading-[1.8] max-w-145 m-0">
             LearnLoop is an AI-powered adaptive learning and competency
             assessment platform designed to help you understand your skills,
             close gaps, and prepare for real-world placement opportunities.
@@ -70,14 +70,14 @@ export default function About() {
       </section>
 
       {/* ── FEATURES ── */}
-      <section className="py-[88px] border-b border-zinc-200">
+      <section className="py-22 border-b border-zinc-200">
         <div className={containerClass}>
           <span className={eyebrowClass}>WHAT WE OFFER</span>
-          <h2 className="text-zinc-950 text-[clamp(24px,2.8vw,40px)] font-semibold tracking-[-0.045em] mt-[8px] mb-11">
+          <h2 className="text-zinc-950 text-[clamp(24px,2.8vw,40px)] font-semibold tracking-[-0.045em] mt-2 mb-11">
             Four pillars of preparation
           </h2>
 
-          <div className="grid grid-cols-2 max-[768px]:grid-cols-1 gap-px bg-zinc-200 border border-zinc-200 rounded-[14px] overflow-hidden">
+          <div className="grid grid-cols-2 max-[768px]:grid-cols-1 gap-px bg-zinc-200 border border-zinc-200 rounded-card overflow-hidden">
             {features.map((f) => (
               <motion.div
                 key={f.n}
@@ -88,7 +88,7 @@ export default function About() {
                 <span className="block text-zinc-400 text-[11px] font-bold tracking-[0.08em] mb-4">
                   {f.n}
                 </span>
-                <h3 className="text-zinc-950 text-[16px] font-semibold tracking-[-0.025em] mb-[10px]">
+                <h3 className="text-zinc-950 text-[16px] font-semibold tracking-tight mb-2.5">
                   {f.title}
                 </h3>
                 <p className="text-zinc-500 text-[13px] leading-[1.7] m-0">
@@ -101,24 +101,24 @@ export default function About() {
       </section>
 
       {/* ── HOW IT WORKS ── */}
-      <section className="py-[88px] border-b border-zinc-200 bg-zinc-50">
+      <section className="py-22 border-b border-zinc-200 bg-zinc-50">
         <div className={containerClass}>
           <span className={eyebrowClass}>HOW IT WORKS</span>
-          <h2 className="text-zinc-950 text-[clamp(24px,2.8vw,40px)] font-semibold tracking-[-0.045em] mt-[8px] mb-11">
+          <h2 className="text-zinc-950 text-[clamp(24px,2.8vw,40px)] font-semibold tracking-[-0.045em] mt-2 mb-11">
             A simple, proven journey
           </h2>
 
-          <div className="flex flex-col gap-0 border border-zinc-200 rounded-[14px] overflow-hidden bg-white">
+          <div className="flex flex-col gap-0 border border-zinc-200 rounded-card overflow-hidden bg-white">
             {steps.map(([n, title, desc]) => (
               <div
                 key={n}
                 className="flex items-start gap-7 px-8 py-7 bg-white border-b border-zinc-100 last:border-b-0 transition-colors duration-200 hover:bg-zinc-50"
               >
-                <div className="shrink-0 w-9 h-9 rounded-[8px] bg-zinc-100 border border-zinc-200 text-zinc-600 text-[11px] font-bold tracking-[0.05em] flex items-center justify-center">
+                <div className="shrink-0 w-9 h-9 rounded-lg bg-zinc-100 border border-zinc-200 text-zinc-600 text-[11px] font-bold tracking-wider flex items-center justify-center">
                   {n}
                 </div>
                 <div>
-                  <h3 className="text-zinc-950 text-[15px] font-semibold tracking-[-0.025em] mb-[6px]">
+                  <h3 className="text-zinc-950 text-[15px] font-semibold tracking-tight mb-1.5">
                     {title}
                   </h3>
                   <p className="text-zinc-500 text-[13px] leading-[1.65] m-0">
@@ -132,13 +132,13 @@ export default function About() {
       </section>
 
       {/* ── MISSION ── */}
-      <section className="py-[88px] border-b border-zinc-200">
+      <section className="py-22 border-b border-zinc-200">
         <div
-          className={`${containerClass} grid grid-cols-2 max-[768px]:grid-cols-1 gap-[72px] max-[768px]:gap-6 items-start`}
+          className={`${containerClass} grid grid-cols-2 max-[768px]:grid-cols-1 gap-18 max-[768px]:gap-6 items-start`}
         >
           <div>
             <span className={eyebrowClass}>OUR MISSION</span>
-            <h2 className="text-zinc-950 text-[clamp(24px,2.8vw,40px)] font-semibold tracking-[-0.045em] mt-[8px] mb-0">
+            <h2 className="text-zinc-950 text-[clamp(24px,2.8vw,40px)] font-semibold tracking-[-0.045em] mt-2 mb-0">
               Making great careers accessible.
             </h2>
           </div>
@@ -153,7 +153,7 @@ export default function About() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="py-[96px] text-center">
+      <section className="py-24 text-center">
         <div className={containerClass}>
           <h2 className="text-zinc-950 text-[clamp(28px,3.5vw,50px)] font-semibold tracking-[-0.045em] mb-8">
             Start your journey today.
@@ -161,7 +161,7 @@ export default function About() {
           {userData ? (
             <Link
               to="/dashboard"
-              className="inline-flex items-center justify-center h-11 px-6 bg-zinc-950 text-white border border-zinc-950 rounded-[9px] text-[13px] font-semibold no-underline transition-colors hover:bg-zinc-800"
+              className="inline-flex items-center justify-center h-11 px-6 bg-zinc-950 text-white border border-zinc-950 rounded-button text-[13px] font-semibold no-underline transition-colors hover:bg-zinc-800"
             >
               Go to Dashboard
             </Link>
@@ -169,7 +169,7 @@ export default function About() {
             <button
               type="button"
               onClick={() => dispatch(openAuthModal())}
-              className="inline-flex items-center justify-center h-11 px-6 bg-zinc-950 text-white border border-zinc-950 rounded-[9px] text-[13px] font-semibold transition-colors hover:bg-zinc-800"
+              className="inline-flex items-center justify-center h-11 px-6 bg-zinc-950 text-white border border-zinc-950 rounded-button text-[13px] font-semibold transition-colors hover:bg-zinc-800"
             >
               Get Started Free
             </button>
