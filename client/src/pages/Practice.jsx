@@ -235,7 +235,7 @@ export default function Practice() {
         description="Choose an answer to get instant feedback."
       >
         <section
-          className="mt-6 max-w-[820px] mx-auto"
+          className="mt-6 max-w-205 mx-auto"
           aria-label="Practice quiz"
         >
           <div className="flex items-center justify-between gap-4 mb-3 text-[12px] text-zinc-500">
@@ -286,7 +286,7 @@ export default function Practice() {
                     type="button"
                     role="radio"
                     aria-checked={isSelected}
-                    className={`flex min-h-[58px] items-center gap-3 rounded-[9px] border px-4 text-left transition-colors ${feedbackClass}`}
+                    className={`flex min-h-14.5 items-center gap-3 rounded-button border px-4 text-left transition-colors ${feedbackClass}`}
                     onClick={() => chooseAnswer(letter)}
                     disabled={Boolean(selectedAnswer)}
                   >
@@ -358,18 +358,18 @@ export default function Practice() {
       description="Build speed, accuracy and confidence with placement-focused questions."
     >
       <section className="mt-6" aria-labelledby="practice-heading">
-        <div className="mb-[18px]">
+        <div className="mb-4.5">
           <h2
             id="practice-heading"
             className="m-0 text-zinc-950 text-[22px] tracking-[-0.03em]"
           >
             Choose a practice set
           </h2>
-          <p className="mt-[6px] text-zinc-500 text-[13px]">
+          <p className="mt-1.5 text-zinc-500 text-[13px]">
             Select a category or take a 20-question mixed test.
           </p>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-[14px]">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3.5">
           <motion.button
             type="button"
             whileHover={{ y: -2 }}
@@ -409,13 +409,13 @@ export default function Practice() {
       </section>
       {scores.length > 0 && (
         <section className="mt-10">
-          <h2 className="mb-[18px] text-[22px] text-zinc-950 tracking-[-0.03em]">
+          <h2 className="mb-4.5 text-[22px] text-zinc-950 tracking-[-0.03em]">
             Recent scores
           </h2>
           <div className="grid gap-2">
             {scores.slice(0, 3).map((score, index) => (
               <div
-                className="flex items-center justify-between gap-4 rounded-[10px] border border-zinc-200 bg-white px-[18px] py-4 text-[13px] shadow-2xs"
+                className="flex items-center justify-between gap-4 rounded-[10px] border border-zinc-200 bg-white px-4.5 py-4 text-[13px] shadow-2xs"
                 key={`${score.date}-${index}`}
               >
                 <span className="text-zinc-600">{score.mode}</span>
@@ -436,7 +436,7 @@ export default function Practice() {
 
 function StatusMessage({ children, error }) {
   return (
-    <div className="mt-6 grid min-h-[180px] place-items-center rounded-[14px] border border-zinc-200 bg-white p-6 text-center shadow-2xs">
+    <div className="mt-6 grid min-h-45 place-items-center rounded-card border border-zinc-200 bg-white p-6 text-center shadow-2xs">
       <div>
         <p className={error ? "text-red-700" : "text-zinc-500"}>
           {error || children}
@@ -473,7 +473,7 @@ function Results({ result, onRetry, onRetryWrong, onHome }) {
         result.date
       ).toLocaleDateString()}`}
     >
-      <section className="mt-6 grid gap-[14px] lg:grid-cols-[0.8fr_1.2fr]">
+      <section className="mt-6 grid gap-3.5 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="card shadow-2xs">
           <span className="text-[11px] font-bold tracking-[0.16em] text-zinc-400">
             YOUR SCORE
@@ -522,7 +522,7 @@ function Results({ result, onRetry, onRetryWrong, onHome }) {
         </div>
       </section>
       <section className="mt-6">
-        <h2 className="mb-[18px] text-[22px] text-zinc-950">
+        <h2 className="mb-4.5 text-[22px] text-zinc-950">
           Questions to review{" "}
           <span className="text-zinc-400">({wrong.length})</span>
         </h2>

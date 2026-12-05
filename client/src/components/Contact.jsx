@@ -31,7 +31,7 @@ const contactDetails = [
 ];
 
 const fieldClass =
-  "w-full rounded-[9px] border border-zinc-200 bg-white px-[15px] py-[13px] text-[13px] text-zinc-950 outline-none transition placeholder:text-zinc-400 focus:border-zinc-950 focus:shadow-[0_0_0_3px_rgba(9,9,11,0.06)]";
+  "w-full rounded-button border border-zinc-200 bg-white px-3.75 py-3.25 text-[13px] text-zinc-950 outline-none transition placeholder:text-zinc-400 focus:border-zinc-950 focus:shadow-[0_0_0_3px_rgba(9,9,11,0.06)]";
 const labelClass = "text-xs font-semibold text-zinc-700";
 const eyebrowClass =
   "mb-5 inline-block text-[11px] font-bold tracking-[0.18em] text-zinc-400";
@@ -60,7 +60,7 @@ export default function Contact() {
     <>
       <Navbar />
       <main className="min-h-screen w-full overflow-x-hidden bg-white font-sans text-zinc-950">
-        <section className="border-b border-zinc-200 py-[96px] max-[640px]:py-[68px]">
+        <section className="border-b border-zinc-200 py-24 max-[640px]:py-17">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -73,15 +73,15 @@ export default function Contact() {
               <br />
               <span className="text-zinc-400">conversation.</span>
             </h1>
-            <p className="mt-6 max-w-[570px] text-base leading-[1.75] text-zinc-500 max-[640px]:text-sm">
+            <p className="mt-6 max-w-142.5 text-base leading-[1.75] text-zinc-500 max-[640px]:text-sm">
               Have a question, suggestion, or idea? We'd love to hear from you.
               Reach out and let's make your learning journey better.
             </p>
           </motion.div>
         </section>
 
-        <section className="py-[92px] max-[640px]:py-[64px]">
-          <div className="mx-auto grid w-[min(100%-64px,1280px)] grid-cols-[0.9fr_1.1fr] items-start gap-[80px] max-[1024px]:gap-[35px] max-[640px]:w-[calc(100%-40px)] max-[640px]:grid-cols-1 max-[640px]:gap-[48px]">
+        <section className="py-23 max-[640px]:py-16">
+          <div className="mx-auto grid w-[min(100%-64px,1280px)] grid-cols-[0.9fr_1.1fr] items-start gap-20 max-[1024px]:gap-8.75 max-[640px]:w-[calc(100%-40px)] max-[640px]:grid-cols-1 max-[640px]:gap-12">
             <div>
               <span className={eyebrowClass}>CONTACT INFORMATION</span>
               <h2 className="m-0 text-[clamp(32px,4vw,48px)] leading-[1.15] tracking-[-0.04em] text-zinc-950">
@@ -89,33 +89,33 @@ export default function Contact() {
                 <br />
                 <span className="text-zinc-400">help you grow.</span>
               </h2>
-              <p className="mb-9 mt-5 max-w-[430px] text-sm leading-[1.8] text-zinc-500">
+              <p className="mb-9 mt-5 max-w-107.5 text-sm leading-[1.8] text-zinc-500">
                 Whether you're facing an issue, exploring LearnLoop, or
                 interested in working together, feel free to reach out.
               </p>
-              <div className="flex flex-col gap-[14px]">
+              <div className="flex flex-col gap-3.5">
                 {contactDetails.map((item) => {
                   const Icon = item.icon;
                   return (
                     <motion.div
                       whileHover={{ y: -2 }}
                       transition={{ duration: 0.18 }}
-                      className="flex items-start gap-[18px] rounded-[14px] border border-zinc-200 bg-zinc-50 p-5 transition-colors hover:border-zinc-300 hover:bg-white"
+                      className="flex items-start gap-4.5 rounded-card border border-zinc-200 bg-zinc-50 p-5 transition-colors hover:border-zinc-300 hover:bg-white"
                       key={item.title}
                     >
                       <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-zinc-200 bg-white text-zinc-900">
                         <Icon size={20} />
                       </div>
                       <div>
-                        <h3 className="m-0 mb-[4px] text-[15px] font-semibold text-zinc-950">
+                        <h3 className="m-0 mb-1 text-[15px] font-semibold text-zinc-950">
                           {item.title}
                         </h3>
-                        <p className="m-0 mb-[8px] text-xs text-zinc-500">
+                        <p className="m-0 mb-2 text-xs text-zinc-500">
                           {item.description}
                         </p>
                         {item.href ? (
                           <a
-                            className="inline-flex items-center gap-[6px] text-[13px] font-medium text-zinc-900 no-underline hover:underline"
+                            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-zinc-900 no-underline hover:underline"
                             href={item.href}
                           >
                             {item.value}
@@ -137,7 +137,7 @@ export default function Contact() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: 0.08, ease: "easeOut" }}
-              className="rounded-[20px] border border-zinc-200 bg-zinc-50/70 p-[38px] shadow-xs max-[1024px]:p-[26px] max-[640px]:p-[22px]"
+              className="rounded-[20px] border border-zinc-200 bg-zinc-50/70 p-9.5 shadow-xs max-[1024px]:p-6.5 max-[640px]:p-5.5"
             >
               <span className={eyebrowClass}>SEND A MESSAGE</span>
               <h2 className="m-0 mb-3 text-[28px] tracking-[-0.03em] text-zinc-950 max-[640px]:text-2xl">
@@ -146,9 +146,9 @@ export default function Contact() {
               <p className="mb-8 text-[13px] leading-[1.7] text-zinc-500">
                 Fill out the form below and we'll be ready to hear from you.
               </p>
-              <form className="flex flex-col gap-[20px]" onSubmit={handleSubmit}>
-                <div className="grid grid-cols-2 gap-[16px] max-[1024px]:grid-cols-1">
-                  <div className="flex flex-col gap-[8px]">
+              <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+                <div className="grid grid-cols-2 gap-4 max-[1024px]:grid-cols-1">
+                  <div className="flex flex-col gap-2">
                     <label className={labelClass} htmlFor="contact-name">
                       Your name
                     </label>
@@ -163,7 +163,7 @@ export default function Contact() {
                       required
                     />
                   </div>
-                  <div className="flex flex-col gap-[8px]">
+                  <div className="flex flex-col gap-2">
                     <label className={labelClass} htmlFor="contact-email">
                       Email address
                     </label>
@@ -179,7 +179,7 @@ export default function Contact() {
                     />
                   </div>
                 </div>
-                <div className="flex flex-col gap-[8px]">
+                <div className="flex flex-col gap-2">
                   <label className={labelClass} htmlFor="contact-subject">
                     Subject
                   </label>
@@ -194,12 +194,12 @@ export default function Contact() {
                     required
                   />
                 </div>
-                <div className="flex flex-col gap-[8px]">
+                <div className="flex flex-col gap-2">
                   <label className={labelClass} htmlFor="contact-message">
                     Your message
                   </label>
                   <textarea
-                    className={`${fieldClass} min-h-[140px] resize-y`}
+                    className={`${fieldClass} min-h-35 resize-y`}
                     id="contact-message"
                     name="message"
                     rows="5"
@@ -211,7 +211,7 @@ export default function Contact() {
                 </div>
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-2.5 rounded-[9px] border-0 bg-zinc-950 px-5 py-[14px] text-sm font-semibold text-white transition hover:bg-zinc-800"
+                  className="flex w-full items-center justify-center gap-2.5 rounded-button border-0 bg-zinc-950 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-zinc-800"
                 >
                   Send Message <Send size={16} />
                 </button>
@@ -224,8 +224,8 @@ export default function Contact() {
           </div>
         </section>
 
-        <section className="border-t border-zinc-200 bg-zinc-50 py-[70px] max-[640px]:py-[55px]">
-          <div className="mx-auto flex w-[min(100%-64px,1280px)] items-center justify-between gap-[30px] max-[640px]:w-[calc(100%-40px)] max-[640px]:flex-col max-[640px]:items-start">
+        <section className="border-t border-zinc-200 bg-zinc-50 py-17.5 max-[640px]:py-13.75">
+          <div className="mx-auto flex w-[min(100%-64px,1280px)] items-center justify-between gap-7.5 max-[640px]:w-[calc(100%-40px)] max-[640px]:flex-col max-[640px]:items-start">
             <div>
               <span className={eyebrowClass}>KEEP MOVING FORWARD</span>
               <h2 className="m-0 text-[clamp(28px,4vw,42px)] leading-[1.2] tracking-[-0.04em] text-zinc-950">
@@ -237,7 +237,7 @@ export default function Contact() {
             {userData ? (
               <Link
                 to="/dashboard"
-                className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-[9px] border border-zinc-950 bg-zinc-950 px-6 py-[14px] text-[13px] font-semibold text-white no-underline transition hover:bg-zinc-800"
+                className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-button border border-zinc-950 bg-zinc-950 px-6 py-3.5 text-[13px] font-semibold text-white no-underline transition hover:bg-zinc-800"
               >
                 Open Dashboard <ArrowUpRight size={17} />
               </Link>
@@ -245,7 +245,7 @@ export default function Contact() {
               <button
                 type="button"
                 onClick={() => dispatch(openAuthModal())}
-                className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-[9px] border border-zinc-950 bg-zinc-950 px-6 py-[14px] text-[13px] font-semibold text-white transition hover:bg-zinc-800"
+                className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-button border border-zinc-950 bg-zinc-950 px-6 py-3.5 text-[13px] font-semibold text-white transition hover:bg-zinc-800"
               >
                 Get Started <ArrowUpRight size={17} />
               </button>

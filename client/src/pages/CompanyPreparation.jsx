@@ -48,30 +48,30 @@ export default function CompanyPreparation() {
       )}
 
       {loading ? (
-        <div className="mt-6 rounded-[14px] border border-zinc-200 bg-white p-8 text-center text-[13px] text-zinc-500">
+        <div className="mt-6 rounded-card border border-zinc-200 bg-white p-8 text-center text-[13px] text-zinc-500">
           Loading company kits from database...
         </div>
       ) : (
         <section className="mt-6">
-          <div className="grid grid-cols-2 max-[640px]:grid-cols-1 gap-[14px]">
+          <div className="grid grid-cols-2 max-[640px]:grid-cols-1 gap-3.5">
             {companies.map((company) => (
               <motion.article
                 whileHover={{ y: -2 }}
                 transition={{ duration: 0.16 }}
-                className="p-[22px] border border-zinc-200 rounded-[14px] bg-white min-h-[300px] shadow-2xs"
+                className="p-5.5 border border-zinc-200 rounded-card bg-white min-h-75 shadow-2xs"
                 key={company.name}
               >
                 <div className="flex items-center justify-between gap-3 mb-2">
-                  <h2 className="m-0 text-zinc-950 tracking-[-0.025em]">
+                  <h2 className="m-0 text-zinc-950 tracking-tight">
                     {company.name}
                   </h2>
                   <span className="badge">{company.questions} questions</span>
                 </div>
-                <div className="mt-[14px]">
+                <div className="mt-3.5">
                   <strong className="text-zinc-800 text-[12px]">
                     Aptitude
                   </strong>
-                  <div className="flex flex-wrap gap-[6px] mt-2">
+                  <div className="flex flex-wrap gap-1.5 mt-2">
                     {company.aptitude.map((topic) => (
                       <span className={tagClass} key={topic}>
                         {topic}
@@ -79,11 +79,11 @@ export default function CompanyPreparation() {
                     ))}
                   </div>
                 </div>
-                <div className="mt-[14px]">
+                <div className="mt-3.5">
                   <strong className="text-zinc-800 text-[12px]">
                     Technical
                   </strong>
-                  <div className="flex flex-wrap gap-[6px] mt-2">
+                  <div className="flex flex-wrap gap-1.5 mt-2">
                     {company.technical.map((topic) => (
                       <span className={tagClass} key={topic}>
                         {topic}
@@ -99,7 +99,7 @@ export default function CompanyPreparation() {
                 </p>
                 <button
                   type="button"
-                  className="btn btn-secondary w-full mt-[18px]"
+                  className="btn btn-secondary w-full mt-4.5"
                 >
                   Open preparation kit
                 </button>
