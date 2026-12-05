@@ -36,20 +36,35 @@ code .
 
 ```text
 LearnLoop/
-│
-├── client/
+├── client/                     # React + Vite frontend
+│   ├── public/                 # Static assets (favicon)
 │   ├── src/
-│   ├── public/
-│   ├── package.json
+│   │   ├── components/         # Reusable UI & guards (Navbar, AuthModal, ModulePage, ProtectedRoute)
+│   │   ├── pages/              # Route pages (Home, Dashboard, Practice, Compiler, Profile, etc.)
+│   │   ├── services/           # API client, SSE live stream, and MCQ helpers
+│   │   └── store/              # Redux Toolkit store & auth slice
+│   ├── .env.example
 │   ├── Dockerfile
-│   └── .dockerignore
-│
-├── server/
+│   └── package.json
+├── server/                     # Node.js + Express + MongoDB backend
 │   ├── src/
-│   ├── package.json
+│   │   ├── app.js              # Express app, CORS, JSON/cookie middleware, routes
+│   │   ├── server.js           # Connects DB, seeds data, starts HTTP server (port 5000)
+│   │   ├── compiler.js         # Isolated Docker compiler server (port 5001)
+│   │   ├── config/             # Environment loader (.env), MongoDB DNS retry, Nodemailer setup
+│   │   ├── controllers/        # Request handlers for auth, dashboard, MCQs, compiler
+│   │   ├── middleware/         # JWT cookie auth & centralized error handler
+│   │   ├── models/             # Mongoose schemas (User, Mcq, Catalog, TestAttempt, Resume)
+│   │   ├── routes/             # Express route definitions
+│   │   ├── seed/               # Startup database seeders (mcqs.json & seedData.js)
+│   │   ├── services/           # Shared business logic (SSE events, stats, Docker runner)
+│   │   └── utils/              # Small pure helpers (sendEmail, emailTemplates)
+│   ├── .env.example
 │   ├── Dockerfile
-│   └── .dockerignore
-│
+│   ├── Dockerfile.compiler
+│   └── package.json
+├── docs/
+│   └── COMPILER_SETUP.md       # Local Docker compiler setup guide
 ├── docker-compose.yml
 ├── .gitignore
 └── README.md

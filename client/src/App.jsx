@@ -12,7 +12,7 @@ import Home from "./pages/Home";
 import Auth from "./pages/Auth";
 import Profile from "./pages/Profile";
 import About from "./pages/About";
-import Contact from "./components/Contact";
+import Contact from "./pages/Contact";
 import Dashboard from "./pages/Dashboard";
 import TechnicalSkills from "./pages/TechnicalSkills";
 import Aptitude from "./pages/Aptitude";
@@ -25,8 +25,6 @@ import Practice from "./pages/Practice";
 
 // Load the compiler only when its route is opened
 const Compiler = lazy(() => import("./pages/Compiler"));
-
-export const serverUrl = "http://localhost:5000/";
 
 const App = () => {
   const dispatch = useDispatch();

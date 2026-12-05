@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import ModulePage from "./ModulePage";
+import ModulePage from "../components/ModulePage";
 import { api } from "../services/api";
 
 export default function ResumeBuilder() {

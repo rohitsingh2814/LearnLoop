@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { motion } from "motion/react";
-import ModulePage from "./ModulePage";
+import ModulePage from "../components/ModulePage";
 import { api, subscribeToRealtime } from "../services/api";
 import { fetchCurrentUser } from "../store/authSlice";
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import ModulePage from "./ModulePage";
+import ModulePage from "../components/ModulePage";
 import { api } from "../services/api";
 
 const tagClass =

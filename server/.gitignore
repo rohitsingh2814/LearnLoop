@@ -1,16 +1,6 @@
-node_modules
-
-
-# Environment variables and secrets
+node_modules/
+dist/
 .env
 .env.*
 !.env.example
-
-# Dependencies
-node_modules/
-
-# Build files
-dist/
-
-# Logs
 *.log

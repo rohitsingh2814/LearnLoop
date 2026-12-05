@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useDispatch } from "react-redux";
 import { ArrowLeft, Check, RotateCcw, Shuffle, X } from "lucide-react";
 import { motion } from "motion/react";
-import ModulePage from "./ModulePage";
+import ModulePage from "../components/ModulePage";
 import { fetchCurrentUser } from "../store/authSlice";
 import {
   clearProgress,
@@ -11,7 +11,7 @@ import {
   readScores,
   saveProgress,
   saveScore,
-} from "../data/mcqService";
+} from "../services/mcqService";
 
 const LETTERS = ["A", "B", "C", "D"];
 const shuffle = (items) => [...items].sort(() => Math.random() - 0.5);
