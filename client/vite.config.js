@@ -18,6 +18,8 @@ export default defineConfig({
       'react-dom',
       'react-dom/client',
       'react-router-dom',
+      '@reduxjs/toolkit',
+      'react-redux',
       'motion/react',
       '@react-oauth/google',
       'lucide-react',

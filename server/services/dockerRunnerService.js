@@ -4,6 +4,8 @@ import { randomUUID } from "node:crypto";
 
 const execFileAsync = promisify(execFile);
 
+const pullingImages = new Set();
+
 // Maximum combined output size: 64 KiB
 const MAX_OUTPUT = 64 * 1024;
 
@@ -13,6 +15,8 @@ const EXECUTION_TIMEOUT = 30000;
 // Configuration for supported programming languages
 const languages = {
     java: {
+        id: "java",
+        name: "Java",
         image: "eclipse-temurin:21-jdk",
         filename: "Main.java",
 
@@ -29,6 +33,8 @@ const languages = {
     },
 
     cpp: {
+        id: "cpp",
+        name: "C++",
         image: "gcc:14",
         filename: "main.cpp",
 
@@ -38,6 +44,8 @@ const languages = {
     },
 
     python: {
+        id: "python",
+        name: "Python",
         image: "python:3.12-slim",
         filename: "main.py",
 
@@ -46,6 +54,148 @@ const languages = {
         run: "run python -I -B -u main.py"
     }
 };
+
+export function isSupportedLanguage(language) {
+    return Object.prototype.hasOwnProperty.call(languages, language);
+}
+
+export function getSupportedLanguages() {
+    return Object.values(languages).map(({ id, name, filename }) => ({
+        id,
+        name,
+        filename
+    }));
+}
+
+function getDockerErrorMessage(error, image) {
+    const rawDetails = `${error?.stderr || ""}\n${error?.message || ""}`.trim();
+    const details = rawDetails.toLowerCase();
+
+    if (error?.code === "ENOENT") {
+        return "Docker CLI was not found in the compiler environment. Rebuild the compiler container.";
+    }
+
+    if (
+        details.includes("no such image") ||
+        details.includes("unable to find image") ||
+        details.includes("pull access denied")
+    ) {
+        if (pullingImages.has(image)) {
+            return `Compiler image '${image}' is currently downloading. Please wait a moment and try again.`;
+        }
+
+        return `Compiler image '${image}' is not installed locally. Run: docker pull ${image}`;
+    }
+
+    if (
+        details.includes("cannot connect to the docker daemon") ||
+        details.includes("permission denied") ||
+        details.includes("is the docker daemon running") ||
+        details.includes("dockerdesktoplinuxengine")
+    ) {
+        return "Cannot connect to Docker Desktop from the compiler service. Ensure Docker Desktop is running and /var/run/docker.sock is mounted.";
+    }
+
+    if (error?.stderr?.trim()) {
+        return `Docker error: ${error.stderr.trim()}`;
+    }
+
+    return "Local execution failed. Check Docker Desktop and the compiler images.";
+}
+
+export async function getCompilerHealth() {
+    let dockerConnected = false;
+    let dockerError = null;
+
+    try {
+        await dockerCommand(["info", "--format", "{{.ServerVersion}}"]);
+        dockerConnected = true;
+    } catch (error) {
+        dockerError = getDockerErrorMessage(error, "");
+    }
+
+    const images = {};
+
+    for (const [key, config] of Object.entries(languages)) {
+        if (!dockerConnected) {
+            images[key] = { image: config.image, available: false };
+            continue;
+        }
+
+        try {
+            await dockerCommand(["image", "inspect", config.image]);
+            images[key] = { image: config.image, available: true };
+        } catch {
+            images[key] = { image: config.image, available: false };
+        }
+    }
+
+    return {
+        dockerConnected,
+        ...(dockerError ? { dockerError } : {}),
+        images
+    };
+}
+
+function pullImage(image) {
+    return new Promise((resolve, reject) => {
+        const child = spawn("docker", ["pull", image], {
+            shell: false,
+            stdio: ["ignore", "ignore", "pipe"],
+            windowsHide: true
+        });
+
+        const stderrChunks = [];
+        child.stderr.on("data", (chunk) => {
+            if (stderrChunks.length < 32) {
+                stderrChunks.push(chunk);
+            }
+        });
+
+        child.on("error", reject);
+        child.on("close", (code) => {
+            if (code === 0) {
+                resolve();
+            } else {
+                reject(
+                    new Error(
+                        Buffer.concat(stderrChunks).toString("utf8").trim() ||
+                            `docker pull exited with code ${code}`
+                    )
+                );
+            }
+        });
+    });
+}
+
+export async function ensureCompilerImages() {
+    try {
+        await dockerCommand(["info", "--format", "{{.ServerVersion}}"]);
+    } catch {
+        return;
+    }
+
+    for (const config of Object.values(languages)) {
+        try {
+            await dockerCommand(["image", "inspect", config.image]);
+        } catch {
+            pullingImages.add(config.image);
+            console.log(`Pulling missing compiler image: ${config.image}...`);
+
+            try {
+                await pullImage(config.image);
+                console.log(`Compiler image ready: ${config.image}`);
+            } catch (error) {
+                console.warn(
+                    `Failed to pull compiler image '${config.image}':`,
+                    error.message
+                );
+            } finally {
+                pullingImages.delete(config.image);
+            }
+        }
+    }
+}
 
 // Execute Docker management commands
 async function dockerCommand(args) {
@@ -406,11 +556,11 @@ export async function executeCode(language, code, input = "") {
 
         console.error(
             "Docker execution failed:",
-            error.message
+            error.stderr || error.message
         );
 
         const executionError = new Error(
-            "Local execution failed. Check Docker Desktop and the compiler images."
+            getDockerErrorMessage(error, config.image)
         );
 
         executionError.statusCode = 503;
