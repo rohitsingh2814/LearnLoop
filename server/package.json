@@ -5,11 +5,11 @@
   "license": "ISC",
   "author": "",
   "type": "module",
-  "main": "index.js",
+  "main": "src/server.js",
   "scripts": {
-    "dev": "nodemon --legacy-watch index.js",
-    "compiler": "nodemon --legacy-watch compiler-dev.js",
-    "start": "node index.js"
+    "dev": "nodemon --legacy-watch src/server.js",
+    "compiler": "nodemon --legacy-watch src/compiler.js",
+    "start": "node src/server.js"
   },
   "dependencies": {
     "cookie-parser": "^1.4.7",

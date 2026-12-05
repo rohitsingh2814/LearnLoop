@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import Navbar from "../components/Navbar";
+import Navbar from "./Navbar";
 
 export default function ModulePage({
   title,

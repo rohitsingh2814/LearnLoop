@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
-import ModulePage from "./ModulePage";
+import ModulePage from "../components/ModulePage";
 import { api, subscribeToRealtime } from "../services/api";
 
 export default function PerformanceAnalytics() {
