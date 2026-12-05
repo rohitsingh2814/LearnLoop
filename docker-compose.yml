@@ -22,3 +22,21 @@ services:
     environment:
       - NODE_ENV=development
     command: npm run dev
+
+  compiler:
+    build:
+      context: ./server
+      dockerfile: Dockerfile.compiler
+    container_name: learnloop-compiler
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./server:/app
+      - /app/node_modules
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - NODE_ENV=development
+      - HOST=0.0.0.0
+      - PORT=5001
+      - FRONTEND_URL=http://localhost:5173
+    command: npm run compiler
