@@ -1,47 +1,58 @@
-const PROGRESS_KEY = "learnloop-mcq-progress";
-const SCORES_KEY = "learnloop-mcq-scores";
+import { api } from "../services/api";
 
-export async function loadMcqs() {
-  const response = await fetch("/placement_mcqs_200.json");
+export async function loadMcqs(category) {
+  const response = await api.get("/api/mcqs", {
+    params: category ? { category } : undefined,
+  });
+  const questions = response.data?.questions;
 
-  if (!response.ok) {
+  if (
+    !Array.isArray(questions) ||
+    questions.some(
+      (question) => !question?.question || !Array.isArray(question.options)
+    )
+  ) {
     throw new Error("The practice questions could not be loaded.");
-  }
-
-  const questions = await response.json();
-
-  if (!Array.isArray(questions) || questions.some((question) => !question?.question || !Array.isArray(question.options))) {
-    throw new Error("The practice question file has an invalid format.");
   }
 
   return questions;
 }
 
-export function readProgress() {
+export async function readProgress() {
   try {
-    return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || null;
+    const response = await api.get("/api/mcqs/progress");
+    return response.data?.progress || null;
   } catch {
     return null;
   }
 }
 
-export function saveProgress(progress) {
-  localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
-}
-
-export function clearProgress() {
-  localStorage.removeItem(PROGRESS_KEY);
-}
-
-export function readScores() {
+export async function saveProgress(progress) {
   try {
-    return JSON.parse(localStorage.getItem(SCORES_KEY)) || [];
+    await api.put("/api/mcqs/progress", progress);
+  } catch (error) {
+    console.error("Unable to save quiz progress:", error);
+  }
+}
+
+export async function clearProgress() {
+  try {
+    await api.delete("/api/mcqs/progress");
+  } catch (error) {
+    console.error("Unable to clear quiz progress:", error);
+  }
+}
+
+export async function readScores() {
+  try {
+    const response = await api.get("/api/mcqs/attempts");
+    return Array.isArray(response.data?.scores) ? response.data.scores : [];
   } catch {
     return [];
   }
 }
 
-export function saveScore(score) {
-  const scores = readScores();
-  localStorage.setItem(SCORES_KEY, JSON.stringify([score, ...scores].slice(0, 10)));
+export async function saveScore(attempt) {
+  const response = await api.post("/api/mcqs/attempts", attempt);
+  return response.data;
 }

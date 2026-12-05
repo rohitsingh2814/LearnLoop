@@ -1,9 +1,10 @@
 import "./index.css";
 import { lazy, Suspense, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import { fetchCurrentUser } from "./store/authSlice";
+import { subscribeToRealtime } from "./services/api";
 import AuthModal from "./components/AuthModal";
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -29,10 +30,24 @@ export const serverUrl = "http://localhost:5000/";
 
 const App = () => {
   const dispatch = useDispatch();
+  const { userData } = useSelector((state) => state.auth);
+  const currentUserId = userData?.id;
 
   useEffect(() => {
     dispatch(fetchCurrentUser());
   }, [dispatch]);
+
+  useEffect(() => {
+    if (!currentUserId) return undefined;
+
+    return subscribeToRealtime({
+      profile_updated: (payload) => {
+        if (!payload?.userId || payload.userId === currentUserId) {
+          dispatch(fetchCurrentUser());
+        }
+      },
+    });
+  }, [currentUserId, dispatch]);
 
   return (
     <>

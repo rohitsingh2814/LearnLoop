@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
+import { useDispatch } from "react-redux";
 import { ArrowLeft, Check, RotateCcw, Shuffle, X } from "lucide-react";
 import { motion } from "motion/react";
 import ModulePage from "./ModulePage";
+import { fetchCurrentUser } from "../store/authSlice";
 import {
   clearProgress,
   loadMcqs,
@@ -33,6 +35,7 @@ function ActionButton({
 }
 
 export default function Practice() {
+  const dispatch = useDispatch();
   const [questions, setQuestions] = useState([]);
   const [screen, setScreen] = useState("categories");
   const [loading, setLoading] = useState(true);
@@ -47,30 +50,28 @@ export default function Practice() {
 
   useEffect(() => {
     let active = true;
-    loadMcqs()
-      .then((data) => {
-        if (active) {
-          setQuestions(data);
-          setScores(readScores());
-          const progress = readProgress();
-          if (progress?.screen === "quiz") {
-            const restoredQuestions = progress.questionIds
-              .map((id) => data.find((question) => question.id === id))
-              .filter(Boolean);
-            if (restoredQuestions.length) {
-              const clampedIndex = Math.min(
-                progress.questionIndex,
-                restoredQuestions.length - 1
-              );
-              setMode(progress.mode);
-              setQuizQuestions(restoredQuestions);
-              setQuestionIndex(clampedIndex);
-              setAnswers(progress.answers || {});
-              setSelectedAnswer(
-                progress.answers?.[restoredQuestions[clampedIndex].id] || null
-              );
-              setScreen("quiz");
-            }
+    Promise.all([loadMcqs(), readScores(), readProgress()])
+      .then(([data, savedScores, progress]) => {
+        if (!active) return;
+        setQuestions(data);
+        setScores(savedScores);
+        if (progress?.screen === "quiz") {
+          const restoredQuestions = (progress.questionIds || [])
+            .map((id) => data.find((question) => question.id === id))
+            .filter(Boolean);
+          if (restoredQuestions.length) {
+            const clampedIndex = Math.min(
+              progress.questionIndex || 0,
+              restoredQuestions.length - 1
+            );
+            setMode(progress.mode);
+            setQuizQuestions(restoredQuestions);
+            setQuestionIndex(clampedIndex);
+            setAnswers(progress.answers || {});
+            setSelectedAnswer(
+              progress.answers?.[restoredQuestions[clampedIndex].id] || null
+            );
+            setScreen("quiz");
           }
         }
       })
@@ -134,7 +135,7 @@ export default function Practice() {
     });
   };
 
-  const finishQuiz = () => {
+  const finishQuiz = async () => {
     const correct = quizQuestions.filter(
       (question) => answers[question.id] === question.answer
     ).length;
@@ -147,15 +148,22 @@ export default function Practice() {
       date: new Date().toISOString(),
     };
     setResult(nextResult);
-    saveScore({
-      mode,
-      correct,
-      total: quizQuestions.length,
-      date: nextResult.date,
-    });
-    setScores(readScores());
-    clearProgress();
     setScreen("results");
+
+    try {
+      await saveScore({
+        mode,
+        category: mode === "Mixed test" ? "Mixed" : mode,
+        correct,
+        total: quizQuestions.length,
+        answers,
+      });
+      const latestScores = await readScores();
+      setScores(latestScores);
+      dispatch(fetchCurrentUser());
+    } catch (saveError) {
+      console.error("Unable to save quiz score:", saveError);
+    }
   };
 
   const nextQuestion = () => {
