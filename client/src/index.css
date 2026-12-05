@@ -1,7 +1,6 @@
-
 /* ============================================
    LEARNLOOP — GLOBAL DESIGN SYSTEM
-   Minimalist Black & White Theme
+   Clean Minimalist White Theme
    Tailwind CSS v4
    ============================================ */
 
@@ -12,21 +11,21 @@
 /* DESIGN TOKENS */
 
 @theme {
-  --color-background: #080808;
-  --color-surface: #101010;
-  --color-card: #141414;
-  --color-card-hover: #1A1A1A;
+  --color-background: #FFFFFF;
+  --color-surface: #FAFAFA;
+  --color-card: #FFFFFF;
+  --color-card-hover: #F4F4F5;
 
-  --color-foreground: #FFFFFF;
-  --color-secondary: #B0B0B0;
-  --color-muted: #777777;
-  --color-subtle: #555555;
+  --color-foreground: #09090B;
+  --color-secondary: #52525B;
+  --color-muted: #71717A;
+  --color-subtle: #A1A1AA;
 
-  --color-border: #292929;
-  --color-border-hover: #454545;
+  --color-border: #E4E4E7;
+  --color-border-hover: #D4D4D8;
 
-  --color-accent: #FFFFFF;
-  --color-accent-hover: #E5E5E5;
+  --color-accent: #09090B;
+  --color-accent-hover: #27272A;
 
   --font-sans: "Inter", sans-serif;
 
@@ -45,18 +44,18 @@
 
   html {
     min-width: 320px;
-    background: #080808;
+    background: #FFFFFF;
     scroll-behavior: smooth;
     scrollbar-width: thin;
-    scrollbar-color: #444444 #080808;
+    scrollbar-color: #D4D4D8 #FAFAFA;
   }
 
   body {
     min-width: 320px;
     min-height: 100vh;
 
-    background: #080808;
-    color: #FFFFFF;
+    background: #FFFFFF;
+    color: #09090B;
 
     font-family: "Inter", sans-serif;
     font-size: 14px;
@@ -102,8 +101,8 @@
   /* TEXT SELECTION */
 
   ::selection {
-    background: #FFFFFF;
-    color: #080808;
+    background: #09090B;
+    color: #FFFFFF;
   }
 
   /* TYPOGRAPHY */
@@ -114,7 +113,7 @@
   h4,
   h5,
   h6 {
-    color: #FFFFFF;
+    color: #09090B;
     font-weight: 600;
     line-height: 1.15;
     letter-spacing: -0.045em;
@@ -133,12 +132,12 @@
   }
 
   p {
-    color: #A0A0A0;
+    color: #52525B;
   }
 
   hr {
     border: none;
-    border-top: 1px solid #292929;
+    border-top: 1px solid #E4E4E7;
   }
 
   /* SCROLLBAR */
@@ -149,22 +148,22 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #080808;
+    background: #FAFAFA;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #383838;
+    background: #D4D4D8;
     border-radius: 10px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #666666;
+    background: #A1A1AA;
   }
 
   /* ACCESSIBILITY */
 
   :focus-visible {
-    outline: 2px solid #FFFFFF;
+    outline: 2px solid #09090B;
     outline-offset: 3px;
   }
 
@@ -184,24 +183,20 @@
   }
 }
 
-.text-white {
-  color: #FFFFFF;
-}
-
 .text-secondary {
-  color: #B0B0B0;
+  color: #52525B;
 }
 
 .text-muted {
-  color: #777777;
+  color: #71717A;
 }
 
 .text-subtle {
-  color: #555555;
+  color: #A1A1AA;
 }
 
 .gradient-text {
-  background: linear-gradient(90deg, #FFFFFF, #888888);
+  background: linear-gradient(90deg, #09090B, #71717A);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -217,7 +212,7 @@
 .page-wrapper {
   min-height: 100vh;
   width: 100%;
-  background: #080808;
+  background: #FFFFFF;
 }
 
 .section {
@@ -231,7 +226,7 @@
 .section-description {
   max-width: 600px;
   margin-top: 15px;
-  color: #999999;
+  color: #52525B;
   line-height: 1.8;
 }
 
@@ -256,68 +251,69 @@
 }
 
 .btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .btn-primary {
-  background: #FFFFFF;
-  color: #080808;
-  border-color: #FFFFFF;
+  background: #09090B;
+  color: #FFFFFF;
+  border-color: #09090B;
 }
 
 .btn-primary:hover {
-  background: #DDDDDD;
+  background: #27272A;
+  border-color: #27272A;
 }
 
 .btn-secondary {
-  background: transparent;
-  color: #FFFFFF;
-  border-color: #363636;
+  background: #FFFFFF;
+  color: #09090B;
+  border-color: #E4E4E7;
 }
 
 .btn-secondary:hover {
-  background: #171717;
-  border-color: #777777;
+  background: #F4F4F5;
+  border-color: #D4D4D8;
 }
 
 .btn-ghost {
   background: transparent;
-  color: #AAAAAA;
+  color: #52525B;
 }
 
 .btn-ghost:hover {
-  background: #181818;
-  color: #FFFFFF;
+  background: #F4F4F5;
+  color: #09090B;
 }
 
 /* CARDS */
 
 .card {
   padding: 24px;
-  background: #111111;
-  border: 1px solid #292929;
+  background: #FFFFFF;
+  border: 1px solid #E4E4E7;
   border-radius: 14px;
   transition: all 0.2s ease;
 }
 
 .card:hover {
-  border-color: #454545;
+  border-color: #D4D4D8;
 }
 
 .card-interactive:hover {
-  background: #181818;
-  transform: translateY(-3px);
+  background: #FAFAFA;
+  transform: translateY(-2px);
 }
 
 .card-title {
-  color: #FFFFFF;
+  color: #09090B;
   font-size: 17px;
   font-weight: 600;
   margin-bottom: 8px;
 }
 
 .card-description {
-  color: #888888;
+  color: #52525B;
   font-size: 13px;
   line-height: 1.7;
 }
@@ -332,7 +328,7 @@
 }
 
 .input-label {
-  color: #BBBBBB;
+  color: #3F3F46;
   font-size: 12px;
   font-weight: 500;
 }
@@ -343,10 +339,10 @@
   width: 100%;
   padding: 12px 14px;
 
-  background: #111111;
-  color: #FFFFFF;
+  background: #FFFFFF;
+  color: #09090B;
 
-  border: 1px solid #303030;
+  border: 1px solid #E4E4E7;
   border-radius: 9px;
 
   outline: none;
@@ -355,13 +351,13 @@
 
 .input::placeholder,
 .textarea::placeholder {
-  color: #666666;
+  color: #A1A1AA;
 }
 
 .input:focus,
 .textarea:focus,
 .select:focus {
-  border-color: #AAAAAA;
+  border-color: #09090B;
 }
 
 .textarea {
@@ -378,10 +374,10 @@
 
   padding: 5px 11px;
 
-  background: #1A1A1A;
-  color: #CCCCCC;
+  background: #F4F4F5;
+  color: #3F3F46;
 
-  border: 1px solid #303030;
+  border: 1px solid #E4E4E7;
   border-radius: 999px;
 
   font-size: 11px;
@@ -393,7 +389,7 @@
 .divider {
   width: 100%;
   height: 1px;
-  background: #292929;
+  background: #E4E4E7;
 }
 
 /* PROGRESS */
@@ -402,13 +398,13 @@
   width: 100%;
   height: 5px;
   overflow: hidden;
-  background: #303030;
+  background: #E4E4E7;
   border-radius: 999px;
 }
 
 .progress-bar {
   height: 100%;
-  background: #FFFFFF;
+  background: #09090B;
   border-radius: inherit;
   transition: width 0.4s ease;
 }
@@ -418,7 +414,7 @@
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(8px);
   }
 
   to {
@@ -428,7 +424,7 @@
 }
 
 .animate-fade {
-  animation: fadeIn 0.5s ease both;
+  animation: fadeIn 0.3s ease both;
 }
 
 /* RESPONSIVE */

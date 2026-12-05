@@ -8,11 +8,10 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon --legacy-watch index.js",
+    "compiler": "nodemon --legacy-watch compiler-dev.js",
     "start": "node index.js"
   },
   "dependencies": {
-    "@react-oauth/google": "^0.13.5",
-    "axios": "^1.21.1",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",

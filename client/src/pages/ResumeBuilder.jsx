@@ -7,21 +7,28 @@ export default function ResumeBuilder() {
   const [template, setTemplate] = useState("Modern");
 
   const updatePersonal = (field, value) => {
-    setResume((current) => ({ ...current, personal: { ...current.personal, [field]: value } }));
+    setResume((current) => ({
+      ...current,
+      personal: { ...current.personal, [field]: value },
+    }));
   };
 
-  const previewSectionHeadingClass = "m-0 mb-2 text-[12px] uppercase tracking-[0.12em] text-[#111111]";
-  const previewTextClass = "text-[12px] leading-[1.7] text-[#111111]";
+  const previewSectionHeadingClass =
+    "m-0 mb-2 text-[12px] uppercase tracking-[0.12em] text-zinc-900";
+  const previewTextClass = "text-[12px] leading-[1.7] text-zinc-800";
 
   return (
-    <ModulePage title="Resume Builder" description="Create and preview a resume using the sample frontend form.">
+    <ModulePage
+      title="Resume Builder"
+      description="Create and preview a resume using the sample frontend form."
+    >
       <section className="grid grid-cols-[0.9fr_1.1fr] max-[960px]:grid-cols-1 gap-[14px] mt-6 items-start">
-        <div className="p-[22px] border border-[#292929] rounded-[14px] bg-[#111111]">
+        <div className="p-[22px] border border-zinc-200 rounded-[14px] bg-white shadow-2xs">
           <div className="mb-[18px]">
-            <h2 className="m-0 text-white text-[22px] leading-[1.2] tracking-[-0.035em]">
+            <h2 className="m-0 text-zinc-950 text-[22px] leading-[1.2] tracking-[-0.03em]">
               Resume details
             </h2>
-            <p className="mt-[6px] text-[#777777] text-[13px]">
+            <p className="mt-[6px] text-zinc-500 text-[13px]">
               Frontend preview with dummy data.
             </p>
           </div>
@@ -59,7 +66,10 @@ export default function ResumeBuilder() {
               className="textarea"
               value={resume.summary}
               onChange={(event) =>
-                setResume((current) => ({ ...current, summary: event.target.value }))
+                setResume((current) => ({
+                  ...current,
+                  summary: event.target.value,
+                }))
               }
             />
           </div>
@@ -69,14 +79,16 @@ export default function ResumeBuilder() {
               <button
                 type="button"
                 key={item.name}
-                className={`min-h-[82px] flex flex-col gap-[6px] p-3 border rounded-[9px] text-[#777777] text-left ${
+                className={`min-h-[82px] flex flex-col gap-[6px] p-3 border rounded-[9px] text-zinc-500 text-left transition-colors ${
                   template === item.name
-                    ? "border-[#777777] bg-[#1a1a1a]"
-                    : "border-[#303030] bg-[#141414]"
+                    ? "border-zinc-950 bg-zinc-50"
+                    : "border-zinc-200 bg-white hover:border-zinc-300"
                 }`}
                 onClick={() => setTemplate(item.name)}
               >
-                <strong className="text-white text-[12px]">{item.name}</strong>
+                <strong className="text-zinc-950 text-[12px]">
+                  {item.name}
+                </strong>
                 <span className="text-[10px] leading-[1.5]">
                   {item.description}
                 </span>
@@ -89,23 +101,24 @@ export default function ResumeBuilder() {
         </div>
 
         <aside
-          className={`min-h-[620px] max-[640px]:min-h-[540px] p-[34px] max-[640px]:p-[22px] border border-[#292929] bg-[#f2f2f2] text-[#111111] ${
+          className={`min-h-[620px] max-[640px]:min-h-[540px] p-[34px] max-[640px]:p-[22px] border border-zinc-200 bg-white text-zinc-950 shadow-sm ${
             template === "Minimal" ? "rounded-[4px]" : "rounded-[14px]"
           }`}
         >
           <header
-            className={`pb-[18px] border-b border-[#bbbbbb] ${
+            className={`pb-[18px] border-b border-zinc-200 ${
               template === "Classic" ? "text-center" : ""
             }`}
           >
-            <h2 className="text-[30px] tracking-[-0.04em] text-[#111111]">
+            <h2 className="text-[30px] tracking-[-0.04em] text-zinc-950">
               {resume.personal.name}
             </h2>
-            <p className="mt-1 mb-2 text-[#555555] text-[14px]">
+            <p className="mt-1 mb-2 text-zinc-600 text-[14px]">
               {resume.personal.role}
             </p>
-            <div className="text-[11px] text-[#111111]">
-              {resume.personal.email} · {resume.personal.phone} · {resume.personal.location}
+            <div className="text-[11px] text-zinc-500">
+              {resume.personal.email} · {resume.personal.phone} ·{" "}
+              {resume.personal.location}
             </div>
           </header>
           <section className="mt-[18px]">
@@ -122,7 +135,7 @@ export default function ResumeBuilder() {
               {resume.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="py-[5px] px-2 border border-[#bbbbbb] rounded-full bg-white text-[#333333] text-[10px]"
+                  className="py-[5px] px-2.5 border border-zinc-200 rounded-full bg-zinc-50 text-zinc-700 text-[10px] font-medium"
                 >
                   {skill}
                 </span>

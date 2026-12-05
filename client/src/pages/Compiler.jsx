@@ -145,7 +145,7 @@ function ToolButton({
   return (
     <button
       type="button"
-      className="min-w-[34px] min-h-[34px] max-[400px]:min-w-[30px] max-[400px]:min-h-[30px] inline-flex items-center justify-center gap-[6px] py-[7px] px-[9px] max-[400px]:p-[5px] m-0 bg-[#292929] text-[#bfbfbf] border border-[#404040] rounded-[5px] text-[12px] font-medium cursor-pointer transition-colors duration-150 ease-in-out hover:not-disabled:bg-[#383838] hover:not-disabled:text-white hover:not-disabled:border-[#525252] active:not-disabled:bg-[#454545] disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#60a5fa] focus-visible:outline-offset-[-2px]"
+      className="min-w-[34px] min-h-[34px] max-[400px]:min-w-[30px] max-[400px]:min-h-[30px] inline-flex items-center justify-center gap-[6px] py-[7px] px-[9px] max-[400px]:p-[5px] m-0 bg-white text-zinc-700 border border-zinc-200 rounded-[6px] text-[12px] font-medium cursor-pointer transition-colors duration-150 ease-in-out hover:not-disabled:bg-zinc-100 hover:not-disabled:text-zinc-950 hover:not-disabled:border-zinc-300 active:not-disabled:bg-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-zinc-950 focus-visible:outline-offset-[-2px]"
       title={label}
       aria-label={label}
       onClick={onClick}
@@ -277,7 +277,7 @@ function ResizeHandle({
 
   return (
     <div
-      className={`group relative flex items-center justify-center bg-transparent rounded-[4px] touch-none select-none transition-colors duration-150 ease-in-out hover:bg-[#252525] active:bg-[#252525] focus-visible:outline-2 focus-visible:outline-[#60a5fa] focus-visible:outline-offset-[-2px] max-[768px]:hidden ${
+      className={`group relative flex items-center justify-center bg-transparent rounded-[4px] touch-none select-none transition-colors duration-150 ease-in-out hover:bg-zinc-200 active:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-zinc-950 focus-visible:outline-offset-[-2px] max-[768px]:hidden ${
         isVertical
           ? "w-2 h-full cursor-col-resize"
           : "w-full h-2 cursor-row-resize"
@@ -296,7 +296,7 @@ function ResizeHandle({
       title="Drag to resize. Double-click to reset."
     >
       <div
-        className={`bg-[#525252] rounded-[4px] pointer-events-none transition-colors duration-150 ease-in-out group-hover:bg-[#60a5fa] group-active:bg-[#60a5fa] group-focus-visible:bg-[#60a5fa] ${
+        className={`bg-zinc-300 rounded-[4px] pointer-events-none transition-colors duration-150 ease-in-out group-hover:bg-zinc-950 group-active:bg-zinc-950 group-focus-visible:bg-zinc-950 ${
           isVertical ? "w-[3px] h-10" : "w-10 h-[3px]"
         }`}
       />
@@ -882,31 +882,31 @@ function Compiler() {
         : "Auto-save enabled";
 
   const panelClass =
-    "min-w-0 min-h-0 flex flex-col bg-[#151515] border border-[#303030] rounded-[8px] overflow-hidden";
+    "min-w-0 min-h-0 flex flex-col bg-white border border-zinc-200 rounded-[10px] overflow-hidden shadow-2xs";
   const toolbarClass =
-    "min-h-[52px] shrink-0 flex items-center justify-between flex-wrap gap-[10px] max-[400px]:gap-2 py-[10px] px-[14px] max-[400px]:p-[10px] bg-[#1c1c1c] border-b border-[#303030]";
+    "min-h-[52px] shrink-0 flex items-center justify-between flex-wrap gap-[10px] max-[400px]:gap-2 py-[10px] px-[14px] max-[400px]:p-[10px] bg-zinc-50 border-b border-zinc-200";
   const panelTitleClass =
-    "flex items-center gap-2 text-[14px] max-[400px]:text-[12px] font-semibold text-[#e5e5e5]";
+    "flex items-center gap-2 text-[14px] max-[400px]:text-[12px] font-semibold text-zinc-900";
   const actionsClass = "flex items-center flex-wrap gap-2 max-[400px]:gap-[6px]";
   const errorLabelClass =
-    "block mb-2 text-[#f87171] font-[Arial,sans-serif] text-[12px] font-semibold";
+    "block mb-2 text-red-600 font-sans text-[12px] font-semibold";
   const errorTextClass =
-    "m-0 p-3 bg-[rgba(239,68,68,0.05)] border border-[rgba(239,68,68,0.15)] rounded-[6px] text-[#fca5a5] font-[Consolas,'Courier_New',monospace] text-[13px] leading-[1.6] whitespace-pre-wrap [overflow-wrap:anywhere]";
+    "m-0 p-3 bg-red-50 border border-red-200 rounded-[6px] text-red-700 font-[Consolas,'Courier_New',monospace] text-[13px] leading-[1.6] whitespace-pre-wrap [overflow-wrap:anywhere]";
 
   return (
     <div
-      className="box-border relative w-full h-dvh min-h-[420px] flex flex-col bg-[#0a0a0a] text-white font-[Arial,sans-serif] [&:fullscreen]:w-full [&:fullscreen]:h-full [&:fullscreen]:bg-[#0a0a0a] max-[768px]:h-auto max-[768px]:min-h-dvh max-[768px]:[&:fullscreen]:overflow-y-auto"
+      className="box-border relative w-full h-dvh min-h-[420px] flex flex-col bg-zinc-50 text-zinc-950 font-sans [&:fullscreen]:w-full [&:fullscreen]:h-full [&:fullscreen]:bg-zinc-50 max-[768px]:h-auto max-[768px]:min-h-dvh max-[768px]:[&:fullscreen]:overflow-y-auto"
       ref={pageRef}
     >
 
       {/* HEADER */}
-      <header className="h-16 shrink-0 flex items-center gap-6 max-[768px]:gap-4 max-[400px]:gap-[10px] px-6 max-[768px]:px-4 bg-[#111111] border-b border-[#292929]">
+      <header className="h-16 shrink-0 flex items-center gap-6 max-[768px]:gap-4 max-[400px]:gap-[10px] px-6 max-[768px]:px-4 bg-white border-b border-zinc-200">
 
-        <h1 className="m-0 text-[26px] max-[768px]:text-[22px] font-bold leading-[1.2] tracking-[-1px] text-white">
+        <h1 className="m-0 text-[26px] max-[768px]:text-[22px] font-bold leading-[1.2] tracking-[-1px] text-zinc-950">
           LearnLoop.
         </h1>
 
-        <span className="text-[14px] text-[#a3a3a3] max-[400px]:hidden">
+        <span className="text-[14px] text-zinc-500 max-[400px]:hidden">
           Coding Compiler
         </span>
 
@@ -914,12 +914,12 @@ function Compiler() {
         <div
           className={`flex items-center gap-[7px] ml-auto text-[12px] max-[768px]:text-[11px] font-medium ${
             isOnline
-              ? "text-[#4ade80]"
-              : "text-[#fbbf24]"
+              ? "text-emerald-600"
+              : "text-amber-600"
           }`}
         >
           {isOnline ? (
-            <span className="w-[7px] h-[7px] rounded-full bg-[#4ade80]" />
+            <span className="w-[7px] h-[7px] rounded-full bg-emerald-500" />
           ) : (
             <WifiOff size={14} />
           )}
@@ -949,10 +949,10 @@ function Compiler() {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className={`absolute top-[76px] right-5 z-[1000] flex items-center gap-[10px] max-w-[calc(100%-40px)] py-[13px] px-[18px] border rounded-[8px] shadow-[0_8px_24px_rgba(0,0,0,0.35)] text-[13px] font-medium pointer-events-none ${
+          className={`absolute top-[76px] right-5 z-[1000] flex items-center gap-[10px] max-w-[calc(100%-40px)] py-[13px] px-[18px] border rounded-[8px] shadow-[0_8px_24px_rgba(15,23,42,0.12)] text-[13px] font-medium pointer-events-none ${
             notification.type === "error"
-              ? "bg-[#301b1b] text-[#f87171] border-[#743333]"
-              : "bg-[#15291c] text-[#4ade80] border-[#285f38]"
+              ? "bg-red-50 text-red-700 border-red-200"
+              : "bg-emerald-50 text-emerald-700 border-emerald-200"
           }`}
         >
           {notification.type === "error" ? (
@@ -982,7 +982,7 @@ function Compiler() {
           <div className={toolbarClass}>
 
             <div className={panelTitleClass}>
-              <Code2 size={18} className="text-[#a3a3a3]" />
+              <Code2 size={18} className="text-zinc-500" />
 
               <span>Code Editor</span>
             </div>
@@ -1013,7 +1013,7 @@ function Compiler() {
 
               {/* LANGUAGE DROPDOWN */}
               <select
-                className="min-w-[100px] max-[400px]:min-w-[80px] py-[7px] px-3 max-[400px]:py-[6px] max-[400px]:px-2 bg-[#292929] text-white border border-[#404040] rounded-[5px] text-[13px] cursor-pointer [color-scheme:dark] hover:not-disabled:bg-[#333333] focus:outline-none focus:border-[#737373] disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#60a5fa] focus-visible:outline-offset-[-2px]"
+                className="min-w-[100px] max-[400px]:min-w-[80px] py-[7px] px-3 max-[400px]:py-[6px] max-[400px]:px-2 bg-white text-zinc-900 border border-zinc-200 rounded-[6px] text-[13px] cursor-pointer hover:not-disabled:bg-zinc-50 focus:outline-none focus:border-zinc-950 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-zinc-950 focus-visible:outline-offset-[-2px]"
                 aria-label="Programming language"
                 value={language}
                 onChange={handleLanguageChange}
@@ -1035,7 +1035,7 @@ function Compiler() {
               {/* RUN BUTTON */}
               <button
                 type="button"
-                className="min-w-[85px] max-[400px]:min-w-[65px] flex items-center justify-center gap-[7px] py-2 px-4 max-[400px]:py-[7px] max-[400px]:px-3 bg-[#238636] text-white border-none rounded-[5px] text-[13px] font-semibold cursor-pointer transition-colors duration-200 ease-in-out hover:not-disabled:bg-[#2ea043] active:not-disabled:bg-[#1f7630] disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#60a5fa] focus-visible:outline-offset-[-2px]"
+                className="min-w-[85px] max-[400px]:min-w-[65px] flex items-center justify-center gap-[7px] py-2 px-4 max-[400px]:py-[7px] max-[400px]:px-3 bg-emerald-600 text-white border-none rounded-[6px] text-[13px] font-semibold cursor-pointer transition-colors duration-200 ease-in-out hover:not-disabled:bg-emerald-700 active:not-disabled:bg-emerald-800 disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-zinc-950 focus-visible:outline-offset-[-2px]"
                 onClick={handleRunCode}
                 disabled={isRunning}
                 title="Run code (Ctrl + Enter)"
@@ -1057,7 +1057,7 @@ function Compiler() {
           </div>
 
           {/* MONACO CODE EDITOR */}
-          <div className="flex-1 w-full min-w-0 min-h-0 overflow-hidden bg-[#1e1e1e]">
+          <div className="flex-1 w-full min-w-0 min-h-0 overflow-hidden bg-white">
 
             <Editor
               height="100%"
@@ -1070,14 +1070,14 @@ function Compiler() {
 
               value={codes[language]}
 
-              theme="vs-dark"
+              theme="light"
 
               onChange={handleCodeChange}
 
               saveViewState={true}
 
               loading={
-                <div className="flex items-center justify-center h-full w-full text-[#a3a3a3] text-[14px] bg-[#1e1e1e]">
+                <div className="flex items-center justify-center h-full w-full text-zinc-500 text-[14px] bg-white">
                   Loading editor...
                 </div>
               }
@@ -1149,14 +1149,14 @@ function Compiler() {
           </div>
 
           {/* AUTO-SAVE STATUS BAR */}
-          <div className="min-h-[34px] shrink-0 flex items-center justify-between flex-wrap gap-2 py-[6px] px-[14px] bg-[#1c1c1c] border-t border-[#303030]">
+          <div className="min-h-[34px] shrink-0 flex items-center justify-between flex-wrap gap-2 py-[6px] px-[14px] bg-zinc-50 border-t border-zinc-200">
 
             <div
               role="status"
               className={`flex items-center gap-[7px] text-[12px] max-[400px]:text-[10px] font-medium ${
                 hasStorageError
-                  ? "text-[#f87171]"
-                  : "text-[#4ade80]"
+                  ? "text-red-600"
+                  : "text-emerald-600"
               }`}
             >
               {hasStorageError ? (
@@ -1168,7 +1168,7 @@ function Compiler() {
               <span>{saveMessage}</span>
             </div>
 
-            <span className="text-[#a3a3a3] font-[Consolas,monospace] text-[12px] max-[400px]:text-[10px]">
+            <span className="text-zinc-500 font-[Consolas,monospace] text-[12px] max-[400px]:text-[10px]">
               {fileNames[language]}
             </span>
 
@@ -1202,7 +1202,7 @@ function Compiler() {
             <div className={toolbarClass}>
 
               <div className={panelTitleClass}>
-                <Keyboard size={18} className="text-[#a3a3a3]" />
+                <Keyboard size={18} className="text-zinc-500" />
 
                 <span>Custom Input</span>
               </div>
@@ -1220,7 +1220,7 @@ function Compiler() {
             </div>
 
             <textarea
-              className="flex-1 block w-full min-h-0 p-[18px] m-0 bg-[#151515] text-[#e5e5e5] border-none outline-none resize-none font-[Consolas,'Courier_New',monospace] text-[15px] leading-[1.6] [tab-size:4] overflow-auto placeholder:text-[#737373] focus-visible:outline-2 focus-visible:outline-[#60a5fa] focus-visible:outline-offset-[-2px] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-[#151515] [&::-webkit-scrollbar-thumb]:bg-[#404040] [&::-webkit-scrollbar-thumb]:rounded-[4px] [&::-webkit-scrollbar-thumb:hover]:bg-[#606060]"
+              className="flex-1 block w-full min-h-0 p-[18px] m-0 bg-white text-zinc-900 border-none outline-none resize-none font-[Consolas,'Courier_New',monospace] text-[15px] leading-[1.6] [tab-size:4] overflow-auto placeholder:text-zinc-400 focus-visible:outline-2 focus-visible:outline-zinc-950 focus-visible:outline-offset-[-2px] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-zinc-50 [&::-webkit-scrollbar-thumb]:bg-zinc-300 [&::-webkit-scrollbar-thumb]:rounded-[4px] [&::-webkit-scrollbar-thumb:hover]:bg-zinc-400"
               aria-label="Custom input"
               value={inputs[language]}
               onChange={handleInputChange}
@@ -1246,14 +1246,14 @@ function Compiler() {
             <div className={toolbarClass}>
 
               <div className={panelTitleClass}>
-                <Terminal size={18} className="text-[#a3a3a3]" />
+                <Terminal size={18} className="text-zinc-500" />
 
                 <span>Output</span>
               </div>
 
               <div className={actionsClass}>
 
-                <span className="text-[#a3a3a3] text-[12px] font-medium">
+                <span className="text-zinc-500 text-[12px] font-medium">
                   {languageNames[language]}
                 </span>
 
@@ -1273,7 +1273,7 @@ function Compiler() {
 
             {/* EXECUTION RESULTS */}
             <div
-              className="flex-1 min-h-0 m-0 p-4 bg-[#151515] text-[#e5e5e5] font-[Consolas,'Courier_New',monospace] text-[14px] leading-[1.6] overflow-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-[#151515] [&::-webkit-scrollbar-thumb]:bg-[#404040] [&::-webkit-scrollbar-thumb]:rounded-[4px] [&::-webkit-scrollbar-thumb:hover]:bg-[#606060]"
+              className="flex-1 min-h-0 m-0 p-4 bg-white text-zinc-900 font-[Consolas,'Courier_New',monospace] text-[14px] leading-[1.6] overflow-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-zinc-50 [&::-webkit-scrollbar-thumb]:bg-zinc-300 [&::-webkit-scrollbar-thumb]:rounded-[4px] [&::-webkit-scrollbar-thumb:hover]:bg-zinc-400"
               aria-live="polite"
               aria-busy={isRunning}
             >
@@ -1281,18 +1281,18 @@ function Compiler() {
               {isRunning ? (
 
                 /* EXECUTION LOADING STATE */
-                <div className="min-h-[140px] h-full flex flex-col items-center justify-center gap-3 text-center font-[Arial,sans-serif] text-[#4ade80]">
+                <div className="min-h-[140px] h-full flex flex-col items-center justify-center gap-3 text-center font-sans text-emerald-600">
 
                   <Loader2
                     size={25}
                     className="animate-spin motion-reduce:animate-none"
                   />
 
-                  <p className="m-0 text-[14px] font-semibold text-[#e5e5e5]">
+                  <p className="m-0 text-[14px] font-semibold text-zinc-900">
                     Executing your program...
                   </p>
 
-                  <span className="text-[#737373] text-[12px]">
+                  <span className="text-zinc-500 text-[12px]">
                     Please wait for the execution result.
                   </span>
 
@@ -1304,10 +1304,10 @@ function Compiler() {
 
                   {/* EXECUTION STATUS */}
                   <div
-                    className={`flex items-center gap-[10px] py-3 px-[14px] mb-4 rounded-[6px] font-[Arial,sans-serif] text-[14px] max-[400px]:text-[12px] font-semibold [overflow-wrap:anywhere] ${
+                    className={`flex items-center gap-[10px] py-3 px-[14px] mb-4 rounded-[6px] font-sans text-[14px] max-[400px]:text-[12px] font-semibold [overflow-wrap:anywhere] ${
                       result.success
-                        ? "bg-[rgba(34,197,94,0.1)] text-[#4ade80] border border-[rgba(34,197,94,0.2)]"
-                        : "bg-[rgba(239,68,68,0.1)] text-[#f87171] border border-[rgba(239,68,68,0.2)]"
+                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        : "bg-red-50 text-red-700 border border-red-200"
                     }`}
                   >
                     {result.success ? (
@@ -1328,11 +1328,11 @@ function Compiler() {
                   {result.output && (
                     <div className="mb-4">
 
-                      <span className="block mb-2 text-[#a3a3a3] font-[Arial,sans-serif] text-[12px] font-semibold">
+                      <span className="block mb-2 text-zinc-500 font-sans text-[12px] font-semibold">
                         Standard Output
                       </span>
 
-                      <pre className="m-0 p-3 bg-[#1e1e1e] border border-[#303030] rounded-[6px] text-[#e5e5e5] font-[Consolas,'Courier_New',monospace] text-[14px] leading-[1.6] whitespace-pre-wrap [overflow-wrap:anywhere]">
+                      <pre className="m-0 p-3 bg-zinc-50 border border-zinc-200 rounded-[6px] text-zinc-900 font-[Consolas,'Courier_New',monospace] text-[14px] leading-[1.6] whitespace-pre-wrap [overflow-wrap:anywhere]">
                         {result.output}
                       </pre>
 
@@ -1371,14 +1371,14 @@ function Compiler() {
 
                   {/* ADDITIONAL MESSAGE */}
                   {result.message && (
-                    <div className="mt-3 text-[#a3a3a3] text-[13px] leading-[1.6] whitespace-pre-wrap [overflow-wrap:anywhere]">
+                    <div className="mt-3 text-zinc-600 text-[13px] leading-[1.6] whitespace-pre-wrap [overflow-wrap:anywhere]">
                       {result.message}
                     </div>
                   )}
 
                   {/* SUCCESSFUL PROGRAM WITHOUT OUTPUT */}
                   {result.success && !result.output && (
-                    <div className="text-[#737373] text-[14px] whitespace-pre-wrap">
+                    <div className="text-zinc-500 text-[14px] whitespace-pre-wrap">
                       Program completed without standard output.
                     </div>
                   )}
@@ -1387,7 +1387,7 @@ function Compiler() {
 
               ) : (
 
-                <div className="text-[#737373] text-[14px] whitespace-pre-wrap">
+                <div className="text-zinc-400 text-[14px] whitespace-pre-wrap">
                   Program output will appear here...
                 </div>
 
