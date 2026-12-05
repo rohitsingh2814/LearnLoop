@@ -33,13 +33,6 @@ const iconBtnClass =
 const panelClass =
   "bg-white border border-zinc-200 rounded-[16px] p-[26px] shadow-2xs";
 
-const stats = [
-  { label: "Courses completed", value: "0", icon: BookOpen },
-  { label: "Learning hours", value: "0", icon: Clock3 },
-  { label: "Current streak", value: "0 days", icon: Flame },
-  { label: "Total XP", value: "10", icon: Trophy },
-];
-
 const skillOptions = [
   "Java",
   "JavaScript",
@@ -98,6 +91,29 @@ export default function Profile() {
 
   const userCreatedAt = userData?.createdAt || "";
   const isVerified = userData?.isVerified === true;
+
+  const stats = [
+    {
+      label: "Lessons completed",
+      value: String(userData?.completedLessons?.length ?? 0),
+      icon: BookOpen,
+    },
+    {
+      label: "Learning hours",
+      value: `${Number(((userData?.studyMinutes || 0) / 60).toFixed(1))}`,
+      icon: Clock3,
+    },
+    {
+      label: "Current streak",
+      value: `${userData?.streak ?? 0} days`,
+      icon: Flame,
+    },
+    {
+      label: "Total XP",
+      value: String(userData?.xp ?? 10),
+      icon: Trophy,
+    },
+  ];
 
   const startEditing = () => {
     setDraftForm(getProfileForm(userData));

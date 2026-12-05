@@ -5,7 +5,11 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 
 import connectDB from "./config/database.js";
+import { seedDatabase } from "./seed/seedData.js";
 import authRoutes from "./routes/authRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
+import mcqRoutes from "./routes/mcqRoutes.js";
+import eventRoutes from "./routes/eventRoutes.js";
 import { errorHandler } from "./middleware/errorMiddleware.js";
 
 // Use Cloudflare DNS for MongoDB Atlas SRV resolution
@@ -33,12 +37,16 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/mcqs", mcqRoutes);
+app.use("/api/events", eventRoutes);
 
 app.use(errorHandler);
 
 const startServer = async () => {
     try {
         await connectDB();
+        await seedDatabase();
 
         app.listen(PORT, () => {
             console.log(`Server is running on port ${PORT}`);

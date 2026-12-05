@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
@@ -28,7 +27,6 @@ const userSchema = new mongoose.Schema(
       default: ""
     },
 
-    // User role
     role: {
       type: String,
       enum: ["student", "admin", "institution"],
@@ -45,7 +43,6 @@ const userSchema = new mongoose.Schema(
       default: true
     },
 
-    // Additional profile information
     username: {
       type: String,
       trim: true,
@@ -78,6 +75,43 @@ const userSchema = new mongoose.Schema(
     skills: {
       type: [String],
       default: []
+    },
+
+    // Real-time learning & gamification stats
+    xp: {
+      type: Number,
+      default: 10
+    },
+
+    streak: {
+      type: Number,
+      default: 0
+    },
+
+    lastActiveDate: {
+      type: Date,
+      default: null
+    },
+
+    studyMinutes: {
+      type: Number,
+      default: 0
+    },
+
+    achievement: {
+      type: String,
+      default: "New Learner"
+    },
+
+    completedLessons: {
+      type: [String],
+      default: []
+    },
+
+    skillProgress: {
+      type: Map,
+      of: Number,
+      default: {}
     }
   },
   {
