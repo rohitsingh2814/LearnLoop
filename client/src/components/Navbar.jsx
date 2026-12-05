@@ -17,7 +17,7 @@ import { logoutUser, openAuthModal } from "../store/authSlice";
 const NAV_LINKS = [
   { label: "Home", href: "/", requiresAuth: false },
   { label: "About", href: "/about", requiresAuth: false },
-  { label: "Practice", href: "/technical-skills", requiresAuth: true },
+  { label: "Practice", href: "/practice", requiresAuth: true },
   { label: "Dashboard", href: "/dashboard", requiresAuth: true },
   { label: "Contact", href: "/contact", requiresAuth: false },
 ];
@@ -32,7 +32,7 @@ const LEARN_LINKS = [
   {
     label: "Practice Questions",
     description: "Test your knowledge and improve",
-    href: "/technical-skills",
+    href: "/practice",
     icon: Brain,
   },
   {
@@ -267,29 +267,16 @@ const Navbar = () => {
               Log Out
             </button>
           ) : (
-            <>
-              <button
-                type="button"
-                onClick={() => {
-                  closeMenus();
-                  dispatch(openAuthModal());
-                }}
-                className="inline-flex min-h-[38px] items-center justify-center rounded-[8px] border border-zinc-200 bg-white px-4 text-xs font-semibold text-zinc-900 transition-colors hover:border-zinc-300 hover:bg-zinc-50 max-[900px]:px-[11px]"
-              >
-                Log In
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  closeMenus();
-                  dispatch(openAuthModal());
-                }}
-                className="inline-flex min-h-[38px] items-center justify-center rounded-[8px] border border-zinc-950 bg-zinc-950 px-4 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 max-[900px]:px-[11px]"
-              >
-                Get Started
-              </button>
-            </>
+            <button
+              type="button"
+              onClick={() => {
+                closeMenus();
+                dispatch(openAuthModal());
+              }}
+              className="inline-flex min-h-[38px] items-center justify-center rounded-[8px] border border-zinc-950 bg-zinc-950 px-4 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 max-[900px]:px-[11px]"
+            >
+              Get Started
+            </button>
           )}
         </div>
 
@@ -395,29 +382,16 @@ const Navbar = () => {
                 Log Out
               </button>
             ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={() => {
-                    closeMenus();
-                    dispatch(openAuthModal());
-                  }}
-                  className="flex min-h-[42px] items-center justify-center rounded-[8px] border border-zinc-200 bg-white text-xs font-medium text-zinc-900"
-                >
-                  Log In
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    closeMenus();
-                    dispatch(openAuthModal());
-                  }}
-                  className="col-span-full flex min-h-[42px] items-center justify-center rounded-[8px] border border-zinc-950 bg-zinc-950 text-xs font-bold text-white"
-                >
-                  Get Started
-                </button>
-              </>
+              <button
+                type="button"
+                onClick={() => {
+                  closeMenus();
+                  dispatch(openAuthModal());
+                }}
+                className="flex min-h-[42px] items-center justify-center rounded-[8px] border border-zinc-950 bg-zinc-950 text-xs font-bold text-white"
+              >
+                Get Started
+              </button>
             )}
           </div>
         </nav>

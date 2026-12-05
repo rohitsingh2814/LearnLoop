@@ -20,6 +20,7 @@ import ResumeBuilder from "./pages/ResumeBuilder";
 import CompanyPreparation from "./pages/CompanyPreparation";
 import Leaderboard from "./pages/Leaderboard";
 import PerformanceAnalytics from "./pages/PerformanceAnalytics";
+import Practice from "./pages/Practice";
 
 // Load the compiler only when its route is opened
 const Compiler = lazy(() => import("./pages/Compiler"));
@@ -114,6 +115,14 @@ const App = () => {
           element={
             <ProtectedRoute>
               <PerformanceAnalytics />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/practice"
+          element={
+            <ProtectedRoute>
+              <Practice />
             </ProtectedRoute>
           }
         />
