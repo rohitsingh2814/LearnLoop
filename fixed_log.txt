@@ -1,0 +1,27 @@
+LearnLoop fix log - 2026-12-06
+
+Findings and fixes
+
+1. ERR_EMPTY_RESPONSE
+   The server opened its HTTP listener only after MongoDB connection and database seeding completed. A MongoDB/DNS failure therefore left port 5000 closed. The server now starts listening first, keeps /health available, and reports database startup failures without terminating the process. database.js now rethrows the connection error so index.js can handle it.
+
+2. CORS/origin handling
+   FRONTEND_URL is now treated as a comma-separated allowlist, while requests without an Origin header (health checks and server-to-server calls) remain allowed. Set FRONTEND_URL to the exact browser origin, for example http://localhost:5173.
+
+3. Email configuration
+   Nodemailer is now created only when EMAIL_USER and EMAIL_PASS exist. Missing email configuration produces a clear error during the welcome-email attempt and does not crash the backend or prevent Google login. Gmail EMAIL_PASS must be a Google App Password, not the normal Gmail password.
+
+4. Frontend session requests
+   The API base URL now removes a trailing slash, preventing accidental double slashes in /api/auth/me and Google-auth requests. The Google client ID is trimmed before being passed to the provider.
+
+5. Google OAuth 403
+   A 403 origin error is controlled by Google Cloud Console, not by React code. Add the exact frontend origin(s) under Google OAuth Client -> Authorized JavaScript origins: http://localhost:5173 (and the actual port/domain used in the browser). The client ID in client/.env and server/.env must be the same OAuth web-client ID.
+
+6. Welcome-email wording
+   The welcome email now uses a neutral transactional subject, simple wording, a light HTML layout, and a plain-text alternative. These changes can reduce spam signals, but Inbox placement cannot be guaranteed by wording alone. Configure SPF, DKIM, and DMARC for a custom sending domain, use a Gmail App Password, and ask recipients to mark the message as not spam/add the sender to contacts when testing.
+
+Verification
+
+- Node syntax checks passed for the changed backend modules.
+- Environment loading found MONGODB_URI, JWT_SECRET, GOOGLE_CLIENT_ID, EMAIL_USER, and EMAIL_PASS.
+- Vite build was attempted but the restricted workspace denied Vite's temporary file write under client/node_modules/.vite-temp (EPERM); this is an environment permission issue, not a reported source syntax error.
