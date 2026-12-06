@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { motion } from "motion/react";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 import { openAuthModal } from "../store/authSlice";
 
 const features = [
@@ -44,7 +45,7 @@ export default function About() {
   const { userData } = useSelector((state) => state.auth);
 
   return (
-    <main className="min-h-screen bg-white text-zinc-950 font-sans">
+    <main className="min-h-screen bg-amber-100/40 text-zinc-950 font-sans">
       <Navbar />
 
       {/* ── HERO ── */}
@@ -77,13 +78,13 @@ export default function About() {
             Four pillars of preparation
           </h2>
 
-          <div className="grid grid-cols-2 max-[768px]:grid-cols-1 gap-px bg-zinc-200 border border-zinc-200 rounded-card overflow-hidden">
+          <div className="grid grid-cols-2 max-[768px]:grid-cols-1 gap-px bg-white/80 border border-zinc-200  rounded-card overflow-hidden">
             {features.map((f) => (
               <motion.div
                 key={f.n}
                 whileHover={{ backgroundColor: "#FAFAFA" }}
                 transition={{ duration: 0.15 }}
-                className="bg-white px-7 py-8"
+                className="bg-amber-100/40  px-7 py-8"
               >
                 <span className="block text-zinc-400 text-[11px] font-bold tracking-[0.08em] mb-4">
                   {f.n}
@@ -101,14 +102,14 @@ export default function About() {
       </section>
 
       {/* ── HOW IT WORKS ── */}
-      <section className="py-22 border-b border-zinc-200 bg-zinc-50">
+      <section className="py-22 border-b border-zinc-200 bg-amber-100/40">
         <div className={containerClass}>
           <span className={eyebrowClass}>HOW IT WORKS</span>
           <h2 className="text-zinc-950 text-[clamp(24px,2.8vw,40px)] font-semibold tracking-[-0.045em] mt-2 mb-11">
             A simple, proven journey
           </h2>
 
-          <div className="flex flex-col gap-0 border border-zinc-200 rounded-card overflow-hidden bg-white">
+          <div className="flex flex-col gap-0 border border-zinc-200 rounded-card overflow-hidden bg-amber-100/40">
             {steps.map(([n, title, desc]) => (
               <div
                 key={n}
@@ -176,6 +177,28 @@ export default function About() {
           )}
         </div>
       </section>
+      {/* ══════════ FOOTER ══════════ */}
+            <Footer />
+            {/*
+              <div
+                className={`${sectionInnerClass} flex items-center justify-between max-[640px]:flex-col max-[640px]:gap-[12px] max-[640px]:text-center`}
+              >
+                <span className="text-white text-[14px] font-bold tracking-[-0.04em]">
+                  LearnLoop
+                </span>
+                <div className="flex items-center gap-6 text-[13px] text-white">
+                  <Link to="/about" className="hover:text-zinc-950">
+                    About
+                  </Link>
+                  <Link to="/contact" className="hover:text-white">
+                    Contact
+                  </Link>
+                </div>
+                <p className="text-zinc-300 text-[12px] m-0">
+                  © {new Date().getFullYear()} LearnLoop. All rights reserved.
+                </p>
+              </div>
+            */}
     </main>
   );
 }

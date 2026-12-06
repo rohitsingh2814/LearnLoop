@@ -5,6 +5,7 @@ import { IoMdInfinite } from "react-icons/io";
 import { motion } from "motion/react";
 import { GoogleLogin } from "@react-oauth/google";
 import { loginWithGoogle } from "../store/authSlice";
+import Footer from "../components/Footer";
 
 const Auth = () => {
   const dispatch = useDispatch();
@@ -28,7 +29,7 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen w-full bg-zinc-50 flex items-center justify-center py-12 px-5 font-sans">
+    <div className="min-h-screen w-full bg-amber-100/40 flex flex-col items-center justify-between py-12 px-5 font-sans">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
@@ -96,6 +97,7 @@ const Auth = () => {
           .
         </p>
       </motion.div>
+      <Footer />
     </div>
   );
 };

@@ -2,6 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import Navbar from "./Navbar";
+import Footer from "./Footer";
 
 export default function ModulePage({
   title,
@@ -10,7 +11,7 @@ export default function ModulePage({
   children,
 }) {
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-950 font-sans">
+    <div className="min-h-screen bg-amber-100/40 text-zinc-950 font-sans">
       <Navbar />
       <main className="w-[min(100%-64px,1200px)] max-[768px]:w-[calc(100%-40px)] mx-auto pt-10 pb-20">
         <Link
@@ -48,6 +49,7 @@ export default function ModulePage({
           {children}
         </motion.div>
       </main>
+      <Footer />
     </div>
   );
 }

@@ -895,7 +895,7 @@ function Compiler() {
 
   return (
     <div
-      className="box-border relative w-full h-dvh min-h-[420px] flex flex-col bg-zinc-50 text-zinc-950 font-sans [&:fullscreen]:w-full [&:fullscreen]:h-full [&:fullscreen]:bg-zinc-50 max-[768px]:h-auto max-[768px]:min-h-dvh max-[768px]:[&:fullscreen]:overflow-y-auto"
+      className="box-border relative w-full h-dvh min-h-[420px] flex flex-col bg-amber-100/40 text-zinc-950 font-sans [&:fullscreen]:w-full [&:fullscreen]:h-full [&:fullscreen]:bg-amber-100/40 max-[768px]:h-auto max-[768px]:min-h-dvh max-[768px]:[&:fullscreen]:overflow-y-auto"
       ref={pageRef}
     >
 

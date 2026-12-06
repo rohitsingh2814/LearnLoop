@@ -147,7 +147,7 @@ const App = () => {
             <ProtectedRoute>
               <Suspense
                 fallback={
-                  <div className="flex min-h-screen items-center justify-center bg-zinc-50 text-sm font-medium text-zinc-600">
+                  <div className="flex min-h-screen items-center justify-center bg-amber-100/40 text-sm font-medium text-zinc-600">
                     Loading Coding Compiler...
                   </div>
                 }

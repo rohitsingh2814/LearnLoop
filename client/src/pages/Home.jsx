@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { motion } from "motion/react";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 import { openAuthModal } from "../store/authSlice";
 
 /* ── Value props shown on the right of the hero ── */
@@ -33,7 +34,7 @@ const features = [
 ];
 
 const sectionInnerClass =
-  "w-[min(100%-64px,1200px)] max-[640px]:w-[calc(100%-40px)] mx-auto";
+  "w-[min(100%-64px,1200px)]  max-[640px]:w-[calc(100%-40px)] mx-auto";
 const eyebrowClass =
   "inline-block text-zinc-400 text-[10px] font-bold tracking-[0.18em] mb-[16px]";
 const heroBtnBaseClass =
@@ -49,7 +50,7 @@ const Home = () => {
 
   return (
     <div
-      className="min-h-screen w-full bg-white text-zinc-950 font-sans overflow-x-clip relative"
+      className="min-h-screen w-full bg-amber-100/40 text-zinc-950 font-sans overflow-x-clip relative"
       id="home"
     >
       <Navbar />
@@ -108,7 +109,7 @@ const Home = () => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, delay: 0.08, ease: "easeOut" }}
-          className="rounded-2xl border border-zinc-200 bg-zinc-50/80 p-8 max-[640px]:p-6 flex flex-col gap-6"
+          className="glass-panel rounded-2xl border border-zinc-200 p-8 max-[640px]:p-6 flex flex-col gap-6"
         >
           {valueProps.map((v) => (
             <div key={v.label} className="flex items-start gap-[14px]">
@@ -143,7 +144,7 @@ const Home = () => {
             {steps.map((s) => (
               <motion.div
                 key={s.n}
-                whileHover={{ backgroundColor: "#FAFAFA" }}
+                whileHover={{ backgroundColor: "rgba(255,255,255,0.58)" }}
                 transition={{ duration: 0.15 }}
                 className="bg-white px-7 py-8"
               >
@@ -164,7 +165,7 @@ const Home = () => {
 
       {/* ══════════ FEATURES ══════════ */}
       <section
-        className="border-t border-zinc-200 py-[96px] bg-zinc-50"
+        className="border-t bg-amber-100/40 border-zinc-200 py-[96px]"
         id="features"
       >
         <div className={sectionInnerClass}>
@@ -183,7 +184,7 @@ const Home = () => {
             {features.map((f) => (
               <motion.div
                 key={f.title}
-                whileHover={{ backgroundColor: "#FAFAFA" }}
+                whileHover={{ backgroundColor: "rgba(255,255,255,0.58)" }}
                 transition={{ duration: 0.15 }}
                 className="bg-white px-6 py-7"
               >
@@ -238,26 +239,8 @@ const Home = () => {
       </section>
 
       {/* ══════════ FOOTER ══════════ */}
-      <footer className="border-t border-zinc-200 bg-zinc-50 py-8">
-        <div
-          className={`${sectionInnerClass} flex items-center justify-between max-[640px]:flex-col max-[640px]:gap-[12px] max-[640px]:text-center`}
-        >
-          <span className="text-zinc-950 text-[14px] font-bold tracking-[-0.04em]">
-            LearnLoop
-          </span>
-          <div className="flex items-center gap-6 text-[13px] text-zinc-500">
-            <Link to="/about" className="hover:text-zinc-950">
-              About
-            </Link>
-            <Link to="/contact" className="hover:text-zinc-950">
-              Contact
-            </Link>
-          </div>
-          <p className="text-zinc-400 text-[12px] m-0">
-            © {new Date().getFullYear()} LearnLoop. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <Footer />
+      
     </div>
   );
 };
