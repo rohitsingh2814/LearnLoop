@@ -44,7 +44,7 @@
 
   html {
     min-width: 320px;
-    background: #FFFFFF;
+    background: color-mix(in oklab, var(--color-amber-100) 40%, transparent);
     scroll-behavior: smooth;
     scrollbar-width: thin;
     scrollbar-color: #D4D4D8 #FAFAFA;
@@ -54,7 +54,7 @@
     min-width: 320px;
     min-height: 100vh;
 
-    background: #FFFFFF;
+    background: color-mix(in oklab, var(--color-amber-100) 40%, transparent);
     color: #09090B;
 
     font-family: "Inter", sans-serif;
@@ -347,6 +347,31 @@
 
   outline: none;
   transition: border-color 0.2s ease;
+}
+
+/* GLASS SURFACES */
+
+@layer utilities {
+  .bg-white,
+  .glass-panel,
+  .page-wrapper,
+  .btn-secondary,
+  .card,
+  .input,
+  .textarea,
+  .select {
+    background-color: rgb(255 255 255 / 0.48);
+    border-color: rgb(255 255 255 / 0.7);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+  }
+
+  .navbar-shell [class*="bg-white"] {
+    background-color: #ffffff;
+    border-color: inherit;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 .input::placeholder,

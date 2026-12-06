@@ -129,7 +129,16 @@ const Navbar = () => {
   const firstName = userData?.name?.trim().split(/\s+/)[0] || "Account";
 
   return (
-    <div className="sticky top-0 z-1000 w-full border-b border-zinc-200 bg-white/90 backdrop-blur-md">
+    <div className="navbar-shell
+  sticky top-0 z-1000 w-full
+  border-b border-white/50
+  bg-white/55
+  backdrop-blur-[24px]
+  backdrop-saturate-[180%]
+  shadow-[0_8px_32px_rgba(0,0,0,0.06)]
+  transition-all duration-300
+">
+
       <header className="mx-auto flex min-h-18 w-[92%] max-w-360 items-center justify-between gap-8 max-[720px]:min-h-16">
         {/* LOGO */}
         <div className="shrink-0">
@@ -296,7 +305,7 @@ const Navbar = () => {
       <div
         className={`overflow-hidden border-transparent opacity-0 transition-[max-height,opacity,border-color] duration-300 max-[720px]:block ${
           mobileOpen
-            ? "max-h-162.5 border-t border-zinc-200 bg-white opacity-100"
+            ? "max-h-162.5 border-t border-white/40 bg-white/85 backdrop-blur-2xl opacity-100"
             : "max-h-0"
         }`}
       >

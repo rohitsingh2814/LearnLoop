@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { motion } from "motion/react";
 import { Mail, MessageCircle, MapPin, ArrowUpRight, Send } from "lucide-react";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 import { openAuthModal } from "../store/authSlice";
 
 const contactDetails = [
@@ -59,7 +60,7 @@ export default function Contact() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen w-full overflow-x-hidden bg-white font-sans text-zinc-950">
+      <main className="min-h-screen w-full overflow-x-hidden bg-amber-100/40 font-sans text-zinc-950">
         <section className="border-b border-zinc-200 py-24 max-[640px]:py-17">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -253,6 +254,7 @@ export default function Contact() {
           </div>
         </section>
       </main>
+      <Footer />
     </>
   );
 }

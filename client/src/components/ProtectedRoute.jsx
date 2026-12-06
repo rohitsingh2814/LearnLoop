@@ -18,7 +18,7 @@ export default function ProtectedRoute({ children }) {
 
   if (!initialized || loading) {
     return (
-      <div className="min-h-screen bg-zinc-50 text-zinc-950 font-sans">
+      <div className="min-h-screen bg-amber-100/40 text-zinc-950 font-sans">
         <Navbar />
         <div className="grid min-h-[calc(100vh-76px)] place-items-center px-4 text-sm text-zinc-500">
           Checking your session...
@@ -29,7 +29,7 @@ export default function ProtectedRoute({ children }) {
 
   if (userData == null) {
     return (
-      <div className="min-h-screen bg-zinc-50 text-zinc-950 font-sans">
+      <div className="min-h-screen bg-amber-100/40 text-zinc-950 font-sans">
         <Navbar />
         <main className="mx-auto flex min-h-[calc(100vh-76px)] max-w-[460px] items-center justify-center px-5 py-12">
           <motion.div

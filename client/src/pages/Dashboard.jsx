@@ -12,6 +12,7 @@ import {
   Trophy,
 } from "lucide-react";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 const modules = [
   {
@@ -63,7 +64,7 @@ export default function Dashboard() {
   const firstName = userData?.name?.trim().split(/\s+/)[0] || "Learner";
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-950 font-sans">
+    <div className="min-h-screen bg-amber-100/40 text-zinc-950 font-sans">
       <Navbar />
 
       <main className="w-[min(100%-64px,1200px)] max-[768px]:w-[calc(100%-40px)] mx-auto pt-14 pb-20 max-[768px]:pt-10 max-[768px]:pb-16">
@@ -141,6 +142,7 @@ export default function Dashboard() {
           })}
         </section>
       </main>
+      <Footer />
     </div>
   );
 }

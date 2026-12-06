@@ -26,6 +26,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { setUserData } from "../store/authSlice";
+import Footer from "../components/Footer";
 
 const labelClass = "block text-[11.5px] font-semibold text-zinc-600 mb-[7px]";
 const iconBtnClass =
@@ -260,7 +261,7 @@ export default function Profile() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-950 font-sans">
+    <div className="min-h-screen bg-amber-100/40 text-zinc-950 font-sans">
       {/* Top sticky header */}
       <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-[12px] border-b border-zinc-200">
         <div className="max-w-[1200px] h-[60px] mx-auto px-6 max-[640px]:px-4 flex items-center justify-between">
@@ -683,6 +684,7 @@ export default function Profile() {
           )}
         </section>
       </main>
+      <Footer />
     </div>
   );
 }
