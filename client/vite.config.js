@@ -31,7 +31,18 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 5173,
+
+    allowedHosts:[
+      "broken-won-tension-lcd.trycloudflare.com"
+    ],
     strictPort: true,
+    proxy:{
+      "/api" :{
+        target: "http://localhost:5000",
+        changeOrigin:true,
+      },
+
+    },
     hmr: {
       clientPort: 5173,
     },
